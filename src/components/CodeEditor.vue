@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { indentWithTab } from '@codemirror/commands';
+import { cursorCharLeft, cursorCharRight, indentMore, indentWithTab, undo } from '@codemirror/commands';
 import { javascript } from '@codemirror/lang-javascript';
 import { php } from '@codemirror/lang-php';
 import { python } from '@codemirror/lang-python';
@@ -10,7 +10,8 @@ import { Prec, StateEffect, StateField, type Extension } from '@codemirror/state
 import { Decoration, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 import { basicSetup, EditorView } from 'codemirror';
-import { onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue';
+import { ArrowLeft, ArrowRight, IndentIncrease, Undo2 } from '@lucide/vue';
+import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 import type { Lang } from '../engine/types';
 
 const { lang, label, activeLine, errorLines } = defineProps<{
@@ -34,6 +35,32 @@ const LANGUAGES: Record<Lang, () => Extension> = {
   sql: () => sql({ dialect: SQLite, upperCaseKeywords: true }),
   lua: () => StreamLanguage.define(lua),
 };
+
+/** Was auf der Handytastatur tief vergraben ist, das Häufigste zuerst */
+const SYMBOLS: Record<Lang, string> = {
+  javascript: '(){}[]=>;\'"`.,!&|<+-*/%:?$_',
+  typescript: '(){}[]:;=>\'"`.,!&|<+-*/%?$_',
+  python: '()[]:=\'"{}.,_<>!+-*/%#',
+  php: '$;()=>[]{}\'"-.,!&|<+*/%:?_',
+  sql: "(),*'=<>;._-+/|",
+  lua: '()={}[]\'",.:#~<>+-*/%_',
+};
+const TOOLS = [
+  { label: 'Einrücken', icon: IndentIncrease, run: indentMore },
+  { label: 'Rückgängig', icon: Undo2, run: undo },
+  { label: 'Cursor nach links', icon: ArrowLeft, run: cursorCharLeft },
+  { label: 'Cursor nach rechts', icon: ArrowRight, run: cursorCharRight },
+];
+const focused = ref(false);
+
+/** Wie getippt: Klammern und Anführungszeichen schließen sich auch hier von selbst */
+function type(text: string) {
+  if (!view) return;
+  const editor = view;
+  const { from, to } = editor.state.selection.main;
+  const insert = () => editor.state.update(editor.state.replaceSelection(text), { userEvent: 'input.type', scrollIntoView: true });
+  if (!editor.state.facet(EditorView.inputHandler).some((handler) => handler(editor, from, to, text, insert))) editor.dispatch(insert());
+}
 
 const theme = EditorView.theme({
   '&': { height: '100%', backgroundColor: 'var(--color-surface)', color: 'var(--color-primary)', fontSize: '1rem' },
@@ -100,12 +127,15 @@ onMounted(() => {
       }),
       basicSetup,
       keymap.of([indentWithTab]),
+      // Seitlich scrollen ist auf dem Handy mühsam, dort brechen lange Zeilen um
+      matchMedia('(width < 64rem)').matches ? EditorView.lineWrapping : [],
       LANGUAGES[lang](),
       theme,
       syntaxHighlighting(colors),
       marks,
       EditorView.contentAttributes.of({ 'aria-label': label }),
       EditorView.updateListener.of((update) => {
+        if (update.focusChanged) focused.value = update.view.hasFocus;
         if (update.docChanged) code.value = update.state.doc.toString();
       }),
     ],
@@ -121,5 +151,14 @@ watch(() => [activeLine, errorLines], showMarks);
 </script>
 
 <template>
-  <div ref="box" class="min-h-0" />
+  <div class="flex min-h-0 flex-col">
+    <div ref="box" class="min-h-0 flex-1" />
+    <!-- mousedown.prevent: Der Editor behält den Fokus, die Tastatur bleibt offen -->
+    <div v-if="focused" role="group" aria-label="Sonderzeichen" class="hidden shrink-0 gap-1 overflow-x-auto border-t-[0.1875rem] border-primary bg-lang-light p-1 pointer-coarse:flex" @mousedown.prevent>
+      <button v-for="tool in TOOLS" :key="tool.label" type="button" tabindex="-1" :aria-label="tool.label" class="grid h-10 min-w-10 place-items-center rounded-lg bg-surface active:bg-accent" @click="view && tool.run(view)">
+        <component :is="tool.icon" class="size-5" />
+      </button>
+      <button v-for="symbol in SYMBOLS[lang]" :key="symbol" type="button" tabindex="-1" class="code h-10 min-w-10 rounded-lg bg-surface text-lg font-bold active:bg-accent" @click="type(symbol)">{{ symbol }}</button>
+    </div>
+  </div>
 </template>

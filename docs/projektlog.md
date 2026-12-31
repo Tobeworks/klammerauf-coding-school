@@ -96,3 +96,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Geteilte Links erschienen bisher ohne Bild
 - **Wo:** `public/vorschau.png`, `index.html`
 - **Ergebnis:** fertig, wirkt nach dem nächsten Deployment
+
+### 2026-12-31 10:33 · Website
+
+- **Was:** Handy-Modus: Aufgabe, Code und Ergebnis auf eigenen Reitern, „Los!“ immer unten erreichbar, Leiste mit Klammern und Sonderzeichen über der Tastatur, Türme auf der Startseite zum Wischen. Außerdem hat jeder der 30 Wissenssnacks jetzt einen Teil „Jetzt du“: Code selbst ändern und Zeile für Zeile sehen, was stimmt und was nicht.
+- **Warum:** Ein Turm soll in der Mittagspause am Handy lösbar sein, und bei den Snacks soll man selbst schreiben können
+- **Wo:** `src/components`, `src/lib`, `snacks`, `README.md`
+- **Ergebnis:** 198 Tests bestanden, in Chrome in Handygröße und am Desktop durchgespielt. Auf einem echten Handy noch nicht geprüft.

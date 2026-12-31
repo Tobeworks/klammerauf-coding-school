@@ -10,7 +10,7 @@ import { languages, levelName } from '../lib/languages';
 import { markSolved, practisedToday, progress } from '../lib/progress';
 import { exerciseLink, snackLink } from '../lib/route';
 import { endSession, nextExercise, session } from '../lib/session';
-import { eatSnack, nextSnack, type Snack } from '../lib/snacks';
+import { compareOutput, eatSnack, nextSnack, type Snack } from '../lib/snacks';
 import CodeEditor from './CodeEditor.vue';
 import DebugPanel from './DebugPanel.vue';
 import HeroFigure from './HeroFigure.vue';
@@ -24,8 +24,19 @@ const { lang, exercise, snack } = defineProps<{ lang: Lang; exercise?: Exercise;
 
 const language = languages[lang];
 const id = exercise?.id ?? snack?.id ?? `spielwiese/${lang}`;
-const start = exercise?.start ?? snack?.code ?? language.playground;
-const code = ref(progress.drafts[id] ?? start);
+/** Der Snack ist gelesen, jetzt wird selbst geschrieben */
+const writing = ref(false);
+const draftId = computed(() => (writing.value ? `${id}/du` : id));
+const start = computed(() => (writing.value ? snack!.challenge.start : (exercise?.start ?? snack?.code ?? language.playground)));
+const code = ref(progress.drafts[id] ?? start.value);
+
+/** Auf dem Handy ist immer nur ein Bereich zu sehen */
+const tab = ref<'task' | 'code' | 'result'>(exercise || snack ? 'task' : 'code');
+const tabs = [
+  { id: 'task', label: exercise ? 'Aufgabe' : snack ? 'Snack' : 'Info' },
+  { id: 'code', label: 'Code' },
+  { id: 'result', label: 'Ergebnis' },
+] as const;
 
 const result = shallowRef<Result>();
 const failure = ref('');
@@ -47,23 +58,32 @@ warmUp(lang).then(
 );
 
 watch(code, (value) => {
-  if (value === start) delete progress.drafts[id];
-  else progress.drafts[id] = value;
-  // Alte Schritte und Zeilen passen nicht mehr zum neuen Code
+  if (value === start.value) delete progress.drafts[draftId.value];
+  else progress.drafts[draftId.value] = value;
+  clear();
+  // Neben dem Debugger getippt: Der Editor darf dabei nicht verschwinden
+  if (tab.value === 'result') tab.value = 'code';
+});
+
+/** Alte Schritte und Zeilen passen nicht mehr zum neuen Code */
+function clear() {
   runId++;
   busy.value = false;
   result.value = undefined;
   debugging.value = undefined;
-});
+}
+
+const lines = computed(() => (writing.value && result.value ? compareOutput(result.value.output, snack!.challenge.output) : undefined));
 
 const solved = computed(() => {
   const r = result.value;
-  return !!exercise && !debugging.value && !!r && !r.error && !r.types?.length && r.checks.every((check) => check.ok);
+  return !debugging.value && !!r && !r.error && !r.types?.length && (lines.value ?? (exercise && r.checks))?.every(({ ok }) => ok) === true;
 });
 
 async function execute(call?: { trace: true; call?: string }) {
   const current = ++runId;
   busy.value = true;
+  tab.value = 'result';
   failure.value = '';
   practisedToday();
   try {
@@ -91,7 +111,20 @@ function debug(call?: string) {
 /** Neuer Versuch: Startcode zurück und die Tipps wieder zu */
 function restart() {
   delete progress.help[id];
-  code.value = start;
+  code.value = start.value;
+  tab.value = 'code';
+}
+
+function write() {
+  writing.value = true;
+  tab.value = 'task';
+  code.value = progress.drafts[draftId.value] ?? start.value;
+  clear();
+}
+
+function showSolution(solution: string) {
+  code.value = solution;
+  tab.value = 'code';
 }
 
 /** Zeilennummer angeklickt: nächster Schritt in dieser Zeile, am Ende wieder von vorn */
@@ -119,11 +152,13 @@ const hero = computed((): { mood: Mood; text: string } => {
   if (solved.value) return { mood: 'happy', text: 'Das war sauber. Der Käfer sucht schon seine Koffer.' };
   if (result.value?.error) return { mood: 'oh', text: 'Ups, da ist etwas gestolpert. Die Meldung zeigt dir, wo.' };
   if (result.value?.types?.length && result.value.checks.every((check) => check.ok)) return { mood: 'think', text: 'Es läuft! Nur die Typen passen noch nicht.' };
-  if (result.value && exercise) {
-    if (code.value === start) return { mood: 'calm', text: 'Das war noch der Startcode. Schreib deine Lösung in den Editor und drück dann nochmal „Los!“.' };
+  if (result.value && (exercise || writing.value)) {
+    if (code.value === start.value) return { mood: 'calm', text: 'Das war noch der Startcode. Schreib deine Lösung in den Editor und drück dann nochmal „Los!“.' };
+    if (lines.value) return { mood: 'think', text: 'Noch nicht ganz. Die roten Zeilen zeigen dir, was abweicht.' };
     const good = result.value.checks.filter((check) => check.ok).length;
     return { mood: 'think', text: good ? `${good} von ${result.value.checks.length} stimmen schon. Schau dir den Rest im Debugger an.` : 'Noch nicht ganz. Lass uns zusammen in den Debugger schauen.' };
   }
+  if (writing.value) return { mood: 'calm', text: 'Jetzt du! Ändere den Code, bis die Ausgabe stimmt.' };
   if (snack) return answered.value ? { mood: 'happy', text: 'Und, richtig geraten?' } : { mood: 'calm', text: 'Was kommt wohl heraus? Rate erst, dann drück „Los!“.' };
   if (result.value) return { mood: 'happy', text: 'Läuft! Probier ruhig noch mehr aus.' };
   if (!exercise) return { mood: 'happy', text: 'Hier gibt es keine Aufgabe und kein Falsch. Tob dich aus!' };
@@ -142,61 +177,78 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div :data-lang="lang" class="flex min-h-dvh flex-col gap-3 bg-lang p-3 lg:h-dvh">
-    <header class="flex flex-wrap items-center gap-x-5 gap-y-2">
-      <a href="#/" class="btn btn-plain"><ArrowLeft class="size-5" aria-hidden="true" /> Türme</a>
-      <h1 tabindex="-1" class="headline min-w-0 flex-1 text-2xl outline-none sm:text-3xl">{{ exercise?.title ?? snack?.title ?? `Spielwiese ${language.name}` }}</h1>
-      <p v-if="exercise" class="font-semibold">{{ language.name }}, Level {{ exercise.level }}: {{ levelName(exercise.level) }}</p>
+  <div :data-lang="lang" class="flex flex-col gap-3 bg-lang p-3 max-lg:fixed max-lg:inset-x-0 max-lg:top-(--sicht-oben,0) max-lg:h-(--sicht,100dvh) max-lg:gap-2 max-lg:p-2 lg:h-dvh">
+    <header class="flex items-center gap-x-3 lg:flex-wrap lg:gap-x-5 lg:gap-y-2">
+      <a href="#/" class="btn btn-plain max-sm:px-2.5"><ArrowLeft class="size-5" aria-hidden="true" /> <span class="max-sm:sr-only">Türme</span></a>
+      <h1 tabindex="-1" class="headline min-w-0 flex-1 text-xl outline-none max-lg:line-clamp-2 sm:text-3xl">{{ exercise?.title ?? snack?.title ?? `Spielwiese ${language.name}` }}</h1>
+      <p v-if="exercise" class="font-semibold max-lg:hidden">{{ language.name }}, Level {{ exercise.level }}: {{ levelName(exercise.level) }}</p>
       <div v-if="session" class="flex items-center gap-2">
         <p class="ink flex min-h-11 items-center gap-2 rounded-xl bg-surface px-3 font-bold tabular-nums">
-          <Timer class="size-5" aria-hidden="true" />{{ session.over ? '10 Minuten geschafft!' : session.clock }}
+          <Timer class="size-5" aria-hidden="true" />{{ session.over ? 'Geschafft!' : session.clock }}
         </p>
-        <button type="button" class="btn btn-plain" @click="endSession">Runde beenden</button>
+        <button type="button" class="btn btn-plain max-lg:hidden" @click="endSession">Runde beenden</button>
       </div>
-      <StreakBadge />
+      <StreakBadge class="max-lg:hidden" />
     </header>
 
-    <main class="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(19rem,25rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
-      <div class="flex min-h-0 flex-col gap-3">
-        <TaskPanel v-if="exercise" :model-value="progress.help[id] ?? 0" :exercise="exercise" class="flex-1" @update:model-value="progress.help[id] = $event" @solution="code = exercise.solution" />
-        <SnackPanel v-if="snack" v-model="answered" :snack="snack" :next-link="snackLink(nextSnack(lang, snack.id).id)" />
-        <div :class="['flex shrink-0 items-end gap-4 pr-1', !exercise && 'mt-auto']">
-          <HeroFigure :figure="language.hero" :mood="hero.mood" class="w-28 shrink-0" />
+    <nav aria-label="Bereiche" class="ink grid grid-cols-3 overflow-hidden rounded-xl bg-surface lg:hidden">
+      <button
+        v-for="item in tabs"
+        :key="item.id"
+        type="button"
+        :aria-current="tab === item.id"
+        :class="['headline min-h-11 -outline-offset-4 not-first:border-l-[0.1875rem] not-first:border-primary', tab === item.id ? 'bg-primary text-primary-fg' : 'active:bg-lang-light']"
+        @click="tab = item.id"
+      >
+        {{ item.label }}
+      </button>
+    </nav>
+
+    <main class="flex min-h-0 flex-1 flex-col gap-3 max-lg:gap-2 lg:grid lg:grid-cols-[minmax(19rem,25rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
+      <!-- Beim Snack steht die Auflösung auf dem Handy gleich unter dem Ergebnis -->
+      <div :class="['flex min-h-0 flex-col gap-3', tab === 'task' ? 'max-lg:flex-1' : snack && !writing && tab === 'result' && !debugging ? 'max-lg:order-last max-lg:max-h-3/5' : 'max-lg:hidden']">
+        <TaskPanel v-if="exercise" :model-value="progress.help[id] ?? 0" :exercise="exercise" class="lg:flex-1" @update:model-value="progress.help[id] = $event" @solution="showSolution(exercise.solution)" />
+        <SnackPanel v-if="snack" v-model="answered" :snack="snack" :writing="writing" :next-link="snackLink(nextSnack(lang, snack.id).id)" @write="write" @solution="showSolution(snack.challenge.solution)" />
+        <div :class="['flex shrink-0 items-end gap-4 pr-1', !exercise && 'lg:mt-auto', tab !== 'task' && 'max-lg:hidden']">
+          <HeroFigure :figure="language.hero" :mood="hero.mood" class="w-20 shrink-0 lg:w-28" />
           <p class="bubble mb-6 min-w-0 flex-1 font-semibold" aria-live="polite">{{ hero.text }}</p>
         </div>
+        <HoldButton v-if="tab === 'task'" class="shrink-0 self-start lg:hidden" label="Halten: neu anfangen" again-label="Wirklich? Nochmal drücken" done-label="Alles auf Anfang" @confirm="restart" />
       </div>
 
-      <div class="grid min-h-0 grid-rows-[minmax(20rem,auto)_minmax(16rem,auto)] gap-3 lg:grid-rows-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <section aria-label="Code" class="panel flex min-h-0 min-w-0 flex-col overflow-hidden">
-          <div class="flex flex-wrap items-center gap-2 border-b-[0.1875rem] border-primary bg-lang-light p-2.5">
+      <div :class="['flex min-h-0 flex-col gap-3 max-lg:flex-1 max-lg:gap-2 lg:grid lg:grid-rows-[minmax(0,1.15fr)_minmax(0,1fr)]', tab === 'task' && 'max-lg:hidden']">
+        <section aria-label="Code" :class="['panel flex min-h-0 min-w-0 flex-col overflow-hidden', tab === 'code' ? 'max-lg:flex-1' : tab === 'result' && debugging ? 'max-lg:h-2/5' : 'max-lg:hidden']">
+          <div class="hidden flex-wrap items-center gap-2 border-b-[0.1875rem] border-primary bg-lang-light p-2.5 lg:flex">
             <button type="button" class="btn btn-accent px-5" :disabled="busy" title="Strg + Enter oder ⌘ + Enter" @click="execute()"><Play class="size-5 fill-primary" aria-hidden="true" /> Los!</button>
             <button type="button" class="btn btn-plain" :disabled="busy" @click="debug()"><BugPlay class="size-5" aria-hidden="true" /> Debuggen</button>
-            <span class="code ml-2 hidden font-semibold sm:inline">{{ language.file }}</span>
+            <span class="code ml-2 font-semibold">{{ language.file }}</span>
             <HoldButton class="ml-auto" label="Halten: neu anfangen" again-label="Wirklich? Nochmal drücken" done-label="Alles auf Anfang" @confirm="restart" />
           </div>
           <CodeEditor v-model="code" :lang="lang" :label="`Code in ${language.name}`" :active-line="activeLine" :error-lines="errorLines" class="flex-1" @run="execute()" @line="jump" />
         </section>
 
-        <div class="panel relative flex min-h-0 min-w-0 flex-col overflow-hidden">
+        <div :class="['panel relative flex min-h-0 min-w-0 flex-col overflow-hidden max-lg:flex-1', tab !== 'result' && 'max-lg:hidden']">
           <p v-if="failure" role="alert" class="p-4 font-semibold text-error">{{ failure }}</p>
           <DebugPanel v-else-if="result && debugging" v-model="step" :result="result" :call="debugging.call" class="flex-1" @close="execute()" />
+          <p v-if="result && !debugging && !solved && (exercise || writing)" class="px-4 pt-3 font-semibold lg:hidden" role="status">{{ hero.text }}</p>
           <ResultPanel
-            v-else-if="result"
+            v-if="result && !debugging && !failure"
             :result="result"
             :solved="solved"
+            :lines="lines"
             :stars="stars"
             :exercise="exercise"
-            :next-link="next ? exerciseLink(next.id) : '#/'"
-            :next-label="nextLabel"
+            :next-link="snack ? snackLink(nextSnack(lang, snack.id).id) : next ? exerciseLink(next.id) : '#/'"
+            :next-label="snack ? 'Noch ein Snack' : nextLabel"
             :class="['flex-1', bugIsHappy && 'pb-24']"
             @debug="debug"
           />
-          <ol v-else-if="exercise && !busy" class="m-auto max-w-md list-decimal space-y-2 p-6 pl-12 text-lg marker:font-bold">
-            <li>{{ exercise.bug ? 'Finde den Fehler und verbessere den Code oben im Editor.' : 'Schreib deine Lösung oben in den Editor.' }}</li>
+          <ol v-else-if="exercise && !busy && !failure && !result" class="m-auto max-w-md list-decimal space-y-2 p-6 pl-12 text-lg marker:font-bold">
+            <li>{{ exercise.bug ? 'Finde den Fehler und verbessere den Code im Editor.' : 'Schreib deine Lösung in den Editor.' }}</li>
             <li>Drück „Los!“. Dann prüfen {{ exercise.tests.length }} Tests deinen Code.</li>
             <li>Sind alle grün, bekommst du deine Sterne. Bei Rot hilft „Debuggen“.</li>
           </ol>
-          <p v-else class="m-auto max-w-md p-6 text-center text-lg">
+          <p v-else-if="!failure && !result" class="m-auto max-w-md p-6 text-center text-lg">
             <template v-if="busy">Läuft …</template>
             <template v-else>Drück „Los!“, dann steht hier, was dein Code macht. Mit „Debuggen“ schaust du ihm Zeile für Zeile dabei zu.</template>
           </p>
@@ -204,5 +256,10 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </main>
+
+    <div class="flex gap-2 lg:hidden">
+      <button type="button" class="btn btn-plain" :disabled="busy" @click="debug()"><BugPlay class="size-5" aria-hidden="true" /> Debuggen</button>
+      <button type="button" class="btn btn-accent flex-1 text-lg" :disabled="busy" @click="execute()"><Play class="size-5 fill-primary" aria-hidden="true" /> Los!</button>
+    </div>
   </div>
 </template>

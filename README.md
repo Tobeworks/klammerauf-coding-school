@@ -20,7 +20,8 @@ Die Schule richtet sich an Leute, die schon einmal programmiert haben und wieder
 - **Bug-Jagden.** Elf Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
 - **Debugger mit Rückwärtsgang.** Er zeigt jeden Schritt mit allen Variablen und hält Endlosschleifen an.
 - **Sterne.** Drei gibt es ohne Hilfe, zwei mit Tipps, einen mit der Lösung. Das beste Ergebnis bleibt stehen.
-- **Wissenssnacks.** 30 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen.
+- **Wissenssnacks.** 30 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen. Danach heißt es „Jetzt du“: Du änderst den Code selbst, bis die Ausgabe stimmt, und siehst Zeile für Zeile, was noch abweicht.
+- **Auch am Handy.** Aufgabe, Code und Ergebnis liegen auf eigenen Reitern, „Los!“ ist immer in Reichweite, und über der Tastatur gibt es eine Leiste mit Klammern und Sonderzeichen.
 - **10-Minuten-Runde.** Drei gemischte Aufgaben mit Uhr. Ungelöstes und Leichtes kommt zuerst.
 - **Spielwiese.** Ein leerer Spielplatz je Sprache, ganz ohne Aufgabe.
 - **Hilfe.** Gestufte Tipps, ein Spickzettel zu jeder Aufgabe, Links zur passenden Stelle im Handbuch und deutsche Erklärungen zu häufigen Fehlermeldungen.
@@ -87,9 +88,23 @@ print(1 < x < 10)
 True
 ```
 Python liest das wie in der Mathematik.
+
+### Jetzt du
+Angenehm ist es zwischen 18 und 24 Grad. Prüf beides in einem Vergleich.
+```python
+grad = 25
+print(grad > 18)
+```
+```ausgabe
+False
+```
+```loesung
+grad = 25
+print(18 < grad < 24)
+```
 ````
 
-Auf die Überschrift folgen Frage, Code, erwartete Ausgabe und Auflösung. Auch hier prüft `pnpm test`, ob die Ausgabe stimmt.
+Auf die Überschrift folgen Frage, Code, erwartete Ausgabe und Auflösung. Unter „Jetzt du“ stehen Aufgabe, Startcode, Zielausgabe und Lösung. `pnpm test` prüft beide Ausgaben, und dass der Startcode das Ziel noch nicht trifft.
 
 ## Wie es funktioniert
 

@@ -13,7 +13,7 @@ import { checkTypes, runTs } from '../src/engine/run-ts';
 import { MAX_STEPS, type Lang, type RawResult, type Request } from '../src/engine/types';
 import { finish, show } from '../src/engine/values';
 import { exercises } from '../src/lib/exercises';
-import { snacks } from '../src/lib/snacks';
+import { compareOutput, snacks } from '../src/lib/snacks';
 
 // Dieselben Laufzeiten wie im Browser, nur ohne Worker
 const engines = { javascript: runJs, typescript: runTs } as Record<Lang, (request: Request) => Promise<RawResult>>;
@@ -83,6 +83,26 @@ test.each(snacks)('$id gibt aus, was die Auflösung behauptet', async ({ lang, c
   expect(result.error).toBeUndefined();
   expect(result.output.trim()).toBe(output);
   if (lang === 'typescript') expect(checkTypes({ code, tests: [] }, libs)).toEqual([]);
+});
+
+test.each(snacks)('$id: „Jetzt du“ ist lösbar, aber noch nicht gelöst', async ({ lang, challenge }) => {
+  const solves = async (code: string) => {
+    const result = await run(lang, { code });
+    return !result.error && compareOutput(result.output, challenge.output).every((line) => line.ok);
+  };
+  expect(await solves(challenge.solution)).toBe(true);
+  expect(await solves(challenge.start)).toBe(false);
+  if (lang === 'typescript') expect(checkTypes({ code: challenge.solution, tests: [] }, libs)).toEqual([]);
+});
+
+test('Ausgabe vergleichen: Zeile für Zeile, mit Hinweis bei fast richtig', () => {
+  const ok = (got: string, want: string) => compareOutput(got, want).map((line) => line.ok);
+  expect(ok('a \nb\n', 'a\nb')).toEqual([true, true]);
+  expect(ok('a', 'a\nb')).toEqual([true, false]);
+  expect(ok('a\nb', 'a')).toEqual([true, false]);
+  expect(ok('', 'a')).toEqual([false]);
+  expect(compareOutput('[1,2]', '[1, 2]')[0]).toMatchObject({ ok: false, close: true });
+  expect(compareOutput('', 'a')[0].close).toBe(false);
 });
 
 /** Alles, was der Debugger verfolgen können muss: verschachtelte Funktionen, Schleifen ohne Klammern, Fehler. */

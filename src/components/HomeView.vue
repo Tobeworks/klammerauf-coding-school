@@ -3,7 +3,7 @@ import { Shuffle, Star } from '@lucide/vue';
 import { computed } from 'vue';
 import Bug from '../art/Bug.vue';
 import { exercises } from '../lib/exercises';
-import { langs } from '../lib/languages';
+import { langs, languages } from '../lib/languages';
 import { progress, starsOf, streak } from '../lib/progress';
 import { exerciseLink } from '../lib/route';
 import { startSession } from '../lib/session';
@@ -22,6 +22,7 @@ const teasing = computed(() => {
   return `${solved.value} von ${exercises.length} Klammern zu. Mich kriegst du trotzdem nicht.`;
 });
 
+const showTower = (lang: string) => document.getElementById(`turm-${lang}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
 const play = () => (location.hash = exerciseLink(startSession()));
 </script>
 
@@ -31,7 +32,7 @@ const play = () => (location.hash = exerciseLink(startSession()));
       <path d="M-20 150q10-46 58-40 18-42 66-30 44-16 62 24 44 0 44 46zM640 74q8-32 42-28 14-30 48-20 32-10 44 18 32 0 32 30zM1190 236q10-44 56-38 18-42 64-30 42-14 60 24 42 0 44 44z" />
     </svg>
 
-    <header class="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-x-10 gap-y-8 px-5 pt-8 lg:px-8">
+    <header class="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-x-10 gap-y-4 px-5 pt-8 sm:gap-y-8 lg:px-8">
       <div>
         <h1 tabindex="-1" class="comic-title -rotate-2 outline-none">Klammer auf!</h1>
         <p class="mt-5 max-w-lg text-lg">
@@ -51,15 +52,21 @@ const play = () => (location.hash = exerciseLink(startSession()));
       </div>
 
       <div class="flex items-end gap-5">
-        <HeroFigure :figure="Bug" :mood="solved === exercises.length ? 'oh' : 'happy'" class="w-28 shrink-0 sm:w-36" />
-        <p class="bubble mb-10 max-w-60 font-semibold">{{ teasing }}</p>
+        <HeroFigure :figure="Bug" :mood="solved === exercises.length ? 'oh' : 'happy'" class="w-20 shrink-0 sm:w-36" />
+        <p class="bubble mb-4 max-w-60 sm:mb-10 font-semibold">{{ teasing }}</p>
       </div>
     </header>
 
-    <main class="mt-auto pt-12">
+    <main class="mt-auto pt-6 sm:pt-12">
       <h2 class="sr-only">Aufgaben nach Sprache</h2>
-      <div class="mx-auto grid max-w-7xl items-end gap-x-8 gap-y-20 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
-        <LanguageTower v-for="lang in langs" :key="lang" :lang="lang" />
+      <nav aria-label="Zum Turm" class="grid grid-cols-3 gap-2 px-5 pb-4 sm:hidden">
+        <button v-for="lang in langs" :key="lang" type="button" :data-lang="lang" class="ink min-h-11 rounded-xl bg-lang text-sm font-bold" @click="showTower(lang)">{{ languages[lang].name }}</button>
+      </nav>
+      <!-- Auf dem Handy liegen die Türme nebeneinander zum Wischen, der Rasen gehört dann zum Rahmen statt zum Turm -->
+      <div class="relative max-sm:before:absolute max-sm:before:inset-x-0 max-sm:before:bottom-0 max-sm:before:-z-10 max-sm:before:h-28 max-sm:before:border-t-[0.1875rem] max-sm:before:border-primary max-sm:before:bg-grass">
+        <div class="mx-auto flex max-w-7xl snap-x snap-mandatory items-end gap-x-4 overflow-x-auto px-8 pb-10 motion-safe:scroll-smooth sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-20 sm:overflow-visible sm:px-5 lg:grid-cols-3 lg:px-8">
+          <LanguageTower v-for="lang in langs" :id="`turm-${lang}`" :key="lang" :lang="lang" class="max-sm:w-full max-sm:shrink-0 max-sm:snap-center" />
+        </div>
       </div>
       <BugCollection />
     </main>

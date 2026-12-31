@@ -78,6 +78,19 @@
     font-variation-settings: 'MONO' 0, 'CASL' 1;
     font-weight: 450;
     line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    /* Wer im Editor nach oben wischt, will nicht die Seite neu laden */
+    overscroll-behavior: none;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   :focus-visible {

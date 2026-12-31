@@ -14,7 +14,7 @@ const caught = computed(() => bugHunts.filter((exercise) => progress.solved[exer
     <div class="mx-auto max-w-7xl px-5 pt-4 pb-12 lg:px-8">
       <h2 id="sammlung" class="headline text-3xl">Deine Käfersammlung</h2>
       <p class="mt-1 text-lg">{{ caught }} von {{ bugHunts.length }} gefangen. Jede Bug-Jagd bringt dir einen neuen ins Glas.</p>
-      <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
+      <ul class="mt-6 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
         <li v-for="exercise in bugHunts" :key="exercise.id">
           <a :href="exerciseLink(exercise.id)" class="group flex flex-col items-center gap-2 rounded-xl text-center">
             <BugJar :exercise="exercise" :caught="!!progress.solved[exercise.id]" class="w-24 transition-transform group-hover:-rotate-4" />

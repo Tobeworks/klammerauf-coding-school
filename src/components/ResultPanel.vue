@@ -4,15 +4,16 @@ import { computed } from 'vue';
 import type { Result } from '../engine/types';
 import { show } from '../engine/values';
 import type { Exercise } from '../lib/exercises';
+import type { OutputLine } from '../lib/snacks';
 import BugJar from './BugJar.vue';
 import ConsoleOutput from './ConsoleOutput.vue';
 import ProblemBox from './ProblemBox.vue';
 import StarRow from './StarRow.vue';
 
-const { result, solved, stars } = defineProps<{ result: Result; solved: boolean; stars: number; exercise?: Exercise; nextLink: string; nextLabel: string }>();
+const { result, solved, stars } = defineProps<{ result: Result; solved: boolean; stars: number; exercise?: Exercise; /** Vergleich mit der Zielausgabe eines Snacks */ lines?: OutputLine[]; nextLink: string; nextLabel: string }>();
 defineEmits<{ debug: [call: string] }>();
 
-const praise = computed(() => ['', 'Mit Lösung. Fang neu an und hol dir mehr.', 'Mit Tipps gelöst. Ohne gibt es drei.', 'Ganz allein gelöst!'][stars]);
+const praise = computed(() => ['Genau so soll es aussehen.', 'Mit Lösung. Fang neu an und hol dir mehr.', 'Mit Tipps gelöst. Ohne gibt es drei.', 'Ganz allein gelöst!'][stars]);
 
 // Bricht das Programm ab, sagt der Fehler alles. Die Tests dazu wären nur Lärm
 const checks = computed(() => (result.error ? [] : result.checks));
@@ -35,7 +36,7 @@ const burst = Array.from({ length: 28 }, (_, i) => {
         <p class="headline col-start-1 row-start-1 -rotate-6 text-3xl">Klammer zu!</p>
       </div>
       <div class="space-y-2">
-        <StarRow :stars="stars" class="[&_svg]:size-8" />
+        <StarRow v-if="stars" :stars="stars" class="[&_svg]:size-8" />
         <p class="font-semibold">{{ praise }}</p>
         <a :href="nextLink" class="btn btn-accent text-lg">{{ nextLabel }}</a>
       </div>
@@ -70,7 +71,25 @@ const burst = Array.from({ length: 28 }, (_, i) => {
       </li>
     </ul>
 
-    <ConsoleOutput :output="result.output" />
-    <p v-if="!result.output && !result.checks.length && !result.error" class="text-secondary">Das Programm lief durch, hat aber nichts ausgegeben.</p>
+    <div v-if="lines && !result.error">
+      <h3 class="mb-2 font-bold">Deine Ausgabe, Zeile für Zeile</h3>
+      <ol class="space-y-2">
+        <li v-for="(line, i) in lines" :key="i" :class="['flex items-start gap-3 rounded-lg px-3 py-2', line.ok ? 'bg-success-light' : 'bg-error-light']">
+          <component :is="line.ok ? Check : X" :class="['mt-0.5 size-5 shrink-0', line.ok ? 'text-success' : 'text-error']" :stroke-width="4" aria-hidden="true" />
+          <div class="min-w-0 flex-1">
+            <span class="sr-only">{{ line.ok ? 'Richtig:' : 'Falsch:' }}</span>
+            <p v-if="line.ok" class="code break-words whitespace-pre-wrap">{{ line.got }}</p>
+            <template v-else>
+              <p>erwartet <span class="code block font-semibold break-words whitespace-pre-wrap">{{ line.want ?? 'keine weitere Zeile' }}</span></p>
+              <p>bekommen <span class="code block font-semibold break-words whitespace-pre-wrap text-error">{{ line.got ?? 'nichts' }}</span></p>
+              <p v-if="line.close" class="font-semibold">Fast! Achte auf Leerzeichen und Großbuchstaben.</p>
+            </template>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <ConsoleOutput v-else :output="result.output" />
+    <p v-if="!lines && !result.output && !result.checks.length && !result.error" class="text-secondary">Das Programm lief durch, hat aber nichts ausgegeben.</p>
   </section>
 </template>

@@ -16,7 +16,7 @@ const allTips = computed(() => tips.value >= exercise.tips.length);
 const price = computed(() => {
   if (!tips.value) return 'Ohne Hilfe gibt es drei Sterne, mit Tipps zwei.';
   if (tips.value < solutionHelp(exercise)) return 'Mit Tipps gibt es zwei Sterne, mit der Lösung einen.';
-  return 'Für mehr Sterne: oben „neu anfangen“ und selbst lösen.';
+  return 'Für mehr Sterne: „Halten: neu anfangen“ und selbst lösen.';
 });
 
 function showSolution() {
