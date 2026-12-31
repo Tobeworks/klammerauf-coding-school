@@ -26,3 +26,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Wunsch nach kleinen Wissenshappen für jede Sprache
 - **Wo:** `snacks`, `src/lib/snacks.ts`, `src/components/SnackPanel.vue`
 - **Ergebnis:** lokal, alle Ausgaben mit `pnpm test` geprüft, noch nicht im Browser angesehen
+
+### 2026-12-31 09:35 · Inhalt
+
+- **Was:** Ausführliche README mit Titelbild für die Veröffentlichung geschrieben
+- **Warum:** Das Repo soll öffentlich werden
+- **Wo:** `README.md`, `docs/figuren.svg`
+- **Ergebnis:** fertig, eine Lizenz ist noch offen

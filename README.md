@@ -1,22 +1,135 @@
 # Klammer auf!
 
-Programmierschule für zwischendurch: JavaScript, TypeScript, Python und PHP im Browser, mit Aufgaben in Leveln und einem Debugger, der auch zurückspulen kann.
+![Die Figuren der Schule: JavaScript, TypeScript mit Schutzhelm, die Schlange Python, der Elefant PHP und ein Käfer](docs/figuren.svg)
+
+Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python und PHP in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
+
+*A playful, comic-style coding school that runs entirely in your browser. The interface and all exercises are in German.*
+
+## Warum es das gibt
+
+Wer viel mit KI programmiert, tippt immer weniger selbst. Irgendwann muss man bei einer einfachen Schleife kurz überlegen. „Klammer auf!“ ist das Gegenmittel: hinsetzen, eine Aufgabe lösen, fertig. Hier hilft dir keine KI, sondern Tipps, ein Spickzettel und der Debugger.
+
+Die Schule richtet sich an Leute, die schon einmal programmiert haben und wieder reinkommen wollen. Ein kompletter Anfängerkurs ist sie nicht.
+
+## Was drin ist
+
+- **24 Aufgaben in vier Sprachen und drei Leveln.** Jede Sprache ist ein Turm, die Level sind übereinandergestapelt. Gesperrt ist nichts.
+- **Bug-Jagden.** Sieben Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
+- **Debugger mit Rückwärtsgang.** Er zeigt jeden Schritt mit allen Variablen und hält Endlosschleifen an.
+- **Sterne.** Drei gibt es ohne Hilfe, zwei mit Tipps, einen mit der Lösung. Das beste Ergebnis bleibt stehen.
+- **Wissenssnacks.** 20 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen.
+- **10-Minuten-Runde.** Drei gemischte Aufgaben mit Uhr. Ungelöstes und Leichtes kommt zuerst.
+- **Spielwiese.** Ein leerer Spielplatz je Sprache, ganz ohne Aufgabe.
+- **Hilfe.** Gestufte Tipps, ein Spickzettel zu jeder Aufgabe, Links zur passenden Stelle im Handbuch und deutsche Erklärungen zu häufigen Fehlermeldungen.
+- **Tagesserie.** Die Flamme zählt, wie viele Tage am Stück du geübt hast.
+
+## Loslegen
+
+Du brauchst [Node.js](https://nodejs.org) ab 22.12 und [pnpm](https://pnpm.io). Python und PHP musst du nicht installieren.
 
 ```bash
 pnpm install
-pnpm dev     # öffnet die Schule im Browser
-pnpm test    # prüft alle Aufgaben und den Debugger
+pnpm dev
 ```
 
-Alles läuft lokal, auch ohne Internet (nur die Handbuch-Links nicht). Fortschritt und Code liegen im Speicher des Browsers.
+Danach öffnet sich die Schule im Browser. Nimm einen aktuellen Browser.
 
-## Neue Aufgabe
+| Befehl | Was er macht |
+|---|---|
+| `pnpm dev` | startet die Schule und öffnet sie |
+| `pnpm test` | prüft Aufgaben, Snacks, Debugger und Fortschritt |
+| `pnpm check` | prüft die Typen |
+| `pnpm build` | baut eine statische Seite nach `dist` |
+| `pnpm preview` | zeigt die gebaute Seite an |
 
-Eine Markdown-Datei in `aufgaben/<sprache>/` legen, siehe [aufgaben/README.md](aufgaben/README.md).
+Nach dem Installieren brauchst du kein Internet mehr, nur die Handbuch-Links führen nach draußen. Vor `pnpm test` muss einmal `pnpm dev` oder `pnpm runtimes` gelaufen sein, damit die Sprachen bereitliegen.
 
-## Aufbau
+Die gebaute Seite ist auf die oberste Ebene einer Domain ausgelegt, nicht auf einen Unterordner.
 
-- `src/engine`: führt Code in Workern aus. Zum Debuggen zeichnet es jeden Schritt mit allen Variablen auf, in Python über `sys.settrace`, sonst über eingefügte Aufrufe.
-- `src/components`, `src/art`: Oberfläche und Figuren
-- `src/lib`: Aufgaben einlesen, Fortschritt, 10-Minuten-Runde
-- `scripts/copy-runtimes.mjs`: legt Python und PHP vor jedem Start nach `public/laufzeit`
+## So bedienst du den Debugger
+
+1. Drück „Debuggen“, oder bei einem gescheiterten Test auf „Ansehen“.
+2. Geh mit den Pfeiltasten oder den Knöpfen vor und zurück, oder zieh am Regler.
+3. Was sich gerade geändert hat, blinkt gelb. Listen siehst du als Fächer mit Index.
+4. Ein Klick auf eine Zeilennummer springt zum nächsten Schritt in dieser Zeile.
+
+`Strg + Enter` oder `⌘ + Enter` führt den Code aus. Im Editor rückt `Tab` ein. Mit `Esc` und danach `Tab` kommst du per Tastatur wieder heraus.
+
+## Eigene Aufgaben
+
+Eine Aufgabe ist eine Markdown-Datei. Leg sie in den Ordner der Sprache, und sie steht im Turm:
+
+```text
+aufgaben/
+  python/
+    2-mein-raetsel.md    ← Level 2
+```
+
+Die Ziffer am Anfang ist das Level. Mit einer 4 wächst der Turm um ein Stockwerk. Der genaue Aufbau steht in [aufgaben/README.md](aufgaben/README.md), am einfachsten kopierst du eine vorhandene Datei.
+
+`pnpm test` prüft jede Aufgabe automatisch: Die Musterlösung muss alle Tests bestehen, der Startcode darf es noch nicht.
+
+## Eigene Wissenssnacks
+
+Die Snacks einer Sprache stehen zusammen in einer Datei, zum Beispiel `snacks/python.md`. Ein neuer ist ein weiterer Abschnitt:
+
+````markdown
+## Vergleiche am Stück
+Zwei Vergleiche in einem Atemzug. Geht das?
+```python
+x = 5
+print(1 < x < 10)
+```
+```ausgabe
+True
+```
+Python liest das wie in der Mathematik.
+````
+
+Auf die Überschrift folgen Frage, Code, erwartete Ausgabe und Auflösung. Auch hier prüft `pnpm test`, ob die Ausgabe stimmt.
+
+## Wie es funktioniert
+
+Es gibt keinen Server. Jede Sprache läuft in einem eigenen Web Worker, damit eine Endlosschleife nie die Seite einfriert.
+
+| Sprache | Läuft mit | Wie der Debugger mitschreibt |
+|---|---|---|
+| JavaScript | dem Browser selbst | [acorn](https://github.com/acornjs/acorn) liest den Code, vor jede Anweisung kommt ein Aufruf |
+| TypeScript | wie JavaScript, die Typen prüft der [TypeScript](https://www.typescriptlang.org)-Compiler | [ts-blank-space](https://github.com/bloomberg/ts-blank-space) ersetzt Typen durch Leerzeichen, danach wie JavaScript |
+| Python 3.14 | [Pyodide](https://pyodide.org) | `sys.settrace` |
+| PHP 8.4 | [php-wasm](https://github.com/seanmorris/php-wasm) | [php-parser](https://github.com/glayzzle/php-parser) liest den Code, vor jede Anweisung kommt ein Aufruf |
+
+Der Debugger hält das Programm nicht wirklich an. Er zeichnet einen kompletten Lauf auf und spielt ihn ab, deshalb kann er zurückspulen.
+
+```text
+aufgaben/      Aufgaben als Markdown
+snacks/        Wissenssnacks als Markdown
+src/engine/    Code ausführen, aufzeichnen und vergleichen
+src/lib/       Aufgaben einlesen, Fortschritt, Runde, Adressen
+src/components/  Oberfläche
+src/art/       Figuren als SVG
+scripts/       legt Python, PHP und die TypeScript-Typen nach public/laufzeit
+tests/         Selbsttest
+```
+
+Die Oberfläche ist mit [Vue](https://vuejs.org), [Vite](https://vite.dev), [Tailwind CSS](https://tailwindcss.com) und [CodeMirror](https://codemirror.net) gebaut.
+
+## Grenzen
+
+- Der Debugger zeichnet höchstens 2.000 Schritte auf. Ein normaler Lauf endet nach sechs Sekunden.
+- Eingaben mit `input()` und zusätzliche Pakete gibt es nicht. In PHP fehlt außerdem `mbstring`.
+- TypeScript akzeptiert nur Syntax, die sich einfach entfernen lässt, also zum Beispiel kein `enum`.
+- Dein Code läuft im Browser, aber nicht in einer abgeschotteten Umgebung. Führ nichts Fremdes aus, dem du nicht traust.
+
+## Deine Daten
+
+Fortschritt, Sterne und Code liegen nur im Speicher deines Browsers. Es gibt kein Konto, kein Tracking und keine Übertragung. Löschst du die Browserdaten, ist auch dein Fortschritt weg.
+
+## Mitmachen
+
+Neue Aufgaben und Snacks sind willkommen. Gut sind sie, wenn sie in ein paar Minuten lösbar sind, eine kleine Geschichte erzählen und etwas zeigen, das im Alltag wirklich vorkommt. Bitte lass vorher `pnpm test` laufen.
+
+## Lizenz
+
+Für dieses Projekt ist noch keine Lizenz festgelegt. Die verwendeten Pakete haben eigene Lizenzen, darunter Pyodide (MPL-2.0) und php-wasm (Apache-2.0 oder GPL-2.0). Die Schriften Lilita One und Recursive stehen unter der SIL Open Font License.
