@@ -89,3 +89,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Wunsch nach weiteren Türmen
 - **Wo:** `aufgaben/sql`, `aufgaben/lua`, `snacks`, `src/engine`, `src/art`, neue Pakete `sql.js` und `wasmoon`
 - **Ergebnis:** alle Lösungen und Snacks mit `pnpm test` geprüft
+
+### 2026-12-31 10:28 · Website
+
+- **Was:** Vorschaubild für geteilte Links, dazu Titel und Text für LinkedIn und Co.
+- **Warum:** Geteilte Links erschienen bisher ohne Bild
+- **Wo:** `public/vorschau.png`, `index.html`
+- **Ergebnis:** fertig, wirkt nach dem nächsten Deployment
