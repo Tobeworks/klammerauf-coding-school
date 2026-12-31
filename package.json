@@ -1,0 +1,44 @@
+{
+  "name": "coding-school",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "runtimes": "node scripts/copy-runtimes.mjs",
+    "dev": "pnpm runtimes && vite --open",
+    "build": "pnpm runtimes && vue-tsc --noEmit && vite build",
+    "preview": "vite preview --open",
+    "check": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-php": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/recursive": "^6.0.2",
+    "@fontsource/lilita-one": "^6.0.0",
+    "@lezer/highlight": "^1.2.5",
+    "acorn": "^8.19.2",
+    "codemirror": "^6.0.2",
+    "marked": "^18.4.5",
+    "php-parser": "^3.7.0",
+    "php-wasm": "^0.2.0",
+    "pyodide": "^314.0.8",
+    "ts-blank-space": "^0.10.1",
+    "typescript": "6.0.3",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5"
+  }
+}

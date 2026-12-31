@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.env
+output
+# Wird von scripts/copy-runtimes.mjs erzeugt
+public/laufzeit
