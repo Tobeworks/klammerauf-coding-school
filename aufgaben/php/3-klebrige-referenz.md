@@ -1,6 +1,7 @@
 ---
 titel: Die klebrige Referenz
 art: bug
+kaefer: Klebriger Referenzkäfer
 ---
 Erst werden alle Preise verdoppelt, dann nur noch durchgezählt. Trotzdem ist danach der letzte Preis falsch, obwohl ihn niemand mehr anfasst.
 

@@ -3,14 +3,26 @@ import { Lightbulb } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { Exercise } from '../lib/exercises';
 import { inline, markdown } from '../lib/markdown';
+import { solutionHelp } from '../lib/progress';
 
 const { exercise } = defineProps<{ exercise: Exercise }>();
-defineEmits<{ solution: [] }>();
+const emit = defineEmits<{ solution: [] }>();
+/** Zahl der gezeigten Tipps, die Lösung zählt als einer mehr */
+const tips = defineModel<number>({ required: true });
 
 const TABS = ['Aufgabe', 'Spickzettel'] as const;
 const tab = ref<(typeof TABS)[number]>('Aufgabe');
-const tips = ref(0);
 const allTips = computed(() => tips.value >= exercise.tips.length);
+const price = computed(() => {
+  if (!tips.value) return 'Ohne Hilfe gibt es drei Sterne, mit Tipps zwei.';
+  if (tips.value < solutionHelp(exercise)) return 'Mit Tipps gibt es zwei Sterne, mit der Lösung einen.';
+  return 'Für mehr Sterne: oben „neu anfangen“ und selbst lösen.';
+});
+
+function showSolution() {
+  tips.value = solutionHelp(exercise);
+  emit('solution');
+}
 
 function switchTab(event: KeyboardEvent) {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -53,7 +65,8 @@ function switchTab(event: KeyboardEvent) {
           <Lightbulb class="size-5" aria-hidden="true" />
           {{ tips ? 'Noch ein Tipp' : 'Tipp zeigen' }}
         </button>
-        <button v-else type="button" class="btn btn-plain mt-5" @click="$emit('solution')">Lösung in den Editor</button>
+        <button v-else type="button" class="btn btn-plain mt-5" @click="showSolution">Lösung in den Editor</button>
+        <p class="mt-2 text-sm text-secondary">{{ price }}</p>
       </template>
 
       <template v-else>

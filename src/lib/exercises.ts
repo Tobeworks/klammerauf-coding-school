@@ -5,7 +5,8 @@ export interface Exercise {
   lang: Lang;
   level: number;
   title: string;
-  bug: boolean;
+  /** Nur bei Bug-Jagden: Name des Käfers in der Sammlung */
+  bug?: string;
   story: string;
   start: string;
   solution: string;
@@ -45,7 +46,7 @@ export function parseExercise(path: string, source: string): Exercise {
     lang: lang as Lang,
     level: Number(level),
     title: meta.titel ?? fail('Im Kopf fehlt „titel“.'),
-    bug: meta.art === 'bug',
+    bug: meta.art === 'bug' ? (meta.kaefer ?? 'Namenloser Käfer') : undefined,
     story: parts[0].trim(),
     start: code('Start'),
     solution: code('Lösung'),
@@ -63,5 +64,7 @@ export const exercises = Object.entries(files)
   .filter(([path]) => !path.endsWith('README.md'))
   .map(([path, source]) => parseExercise(path, source))
   .sort((a, b) => a.id.localeCompare(b.id));
+
+export const bugHunts = exercises.filter((exercise) => exercise.bug);
 
 export const findExercise = (id: string) => exercises.find((exercise) => exercise.id === id);

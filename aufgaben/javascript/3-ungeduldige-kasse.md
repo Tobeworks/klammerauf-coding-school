@@ -1,6 +1,7 @@
 ---
 titel: Die ungeduldige Kasse
 art: bug
+kaefer: Ungeduldiger Promisekäfer
 ---
 Die Kasse fragt jeden Preis beim Lager ab und soll dann die Summe nennen. Sie sagt aber immer `0`, egal was im Korb liegt.
 

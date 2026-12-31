@@ -11,7 +11,7 @@ watch(
   async (to, from) => {
     // Zurück bei den Türmen ist die 10-Minuten-Runde vorbei
     if (!to) endSession();
-    const page = to && (to.exercise?.title ?? `Spielwiese ${languages[to.lang].name}`);
+    const page = to && (to.exercise?.title ?? to.snack?.title ?? `Spielwiese ${languages[to.lang].name}`);
     document.title = page ? `${page} – Klammer auf!` : 'Klammer auf!';
     if (from === undefined && to === undefined) return;
     await nextTick();
@@ -24,6 +24,6 @@ watch(
 </script>
 
 <template>
-  <WorkshopView v-if="route" :key="route.exercise?.id ?? route.lang" :lang="route.lang" :exercise="route.exercise" />
+  <WorkshopView v-if="route" :key="route.exercise?.id ?? route.snack?.id ?? route.lang" :lang="route.lang" :exercise="route.exercise" :snack="route.snack" />
   <HomeView v-else />
 </template>

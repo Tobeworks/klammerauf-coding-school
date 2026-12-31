@@ -3,11 +3,16 @@ import { BugPlay, Check, X } from '@lucide/vue';
 import { computed } from 'vue';
 import type { Result } from '../engine/types';
 import { show } from '../engine/values';
+import type { Exercise } from '../lib/exercises';
+import BugJar from './BugJar.vue';
 import ConsoleOutput from './ConsoleOutput.vue';
 import ProblemBox from './ProblemBox.vue';
+import StarRow from './StarRow.vue';
 
-const { result, solved } = defineProps<{ result: Result; solved: boolean; nextLink: string; nextLabel: string }>();
+const { result, solved, stars } = defineProps<{ result: Result; solved: boolean; stars: number; exercise?: Exercise; nextLink: string; nextLabel: string }>();
 defineEmits<{ debug: [call: string] }>();
+
+const praise = computed(() => ['', 'Mit Lösung. Fang neu an und hol dir mehr.', 'Mit Tipps gelöst. Ohne gibt es drei.', 'Ganz allein gelöst!'][stars]);
 
 // Bricht das Programm ab, sagt der Fehler alles. Die Tests dazu wären nur Lärm
 const checks = computed(() => (result.error ? [] : result.checks));
@@ -29,7 +34,15 @@ const burst = Array.from({ length: 28 }, (_, i) => {
         </svg>
         <p class="headline col-start-1 row-start-1 -rotate-6 text-3xl">Klammer zu!</p>
       </div>
-      <a :href="nextLink" class="btn btn-accent text-lg">{{ nextLabel }}</a>
+      <div class="space-y-2">
+        <StarRow :stars="stars" class="[&_svg]:size-8" />
+        <p class="font-semibold">{{ praise }}</p>
+        <a :href="nextLink" class="btn btn-accent text-lg">{{ nextLabel }}</a>
+      </div>
+      <div v-if="exercise?.bug" class="flex items-center gap-3">
+        <BugJar :exercise="exercise" caught class="w-20 shrink-0" />
+        <p class="max-w-44">Gefangen: <strong>{{ exercise.bug }}</strong></p>
+      </div>
     </div>
 
     <ProblemBox v-if="result.error" :problem="result.error" />

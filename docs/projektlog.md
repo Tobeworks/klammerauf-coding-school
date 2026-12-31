@@ -12,3 +12,17 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Programmieren wach halten, in Häppchen von zehn Minuten
 - **Wo:** `src/engine`, `src/components`, `aufgaben`
 - **Ergebnis:** lokal. Laufzeiten und alle Aufgaben mit `pnpm test` geprüft, noch nicht im Browser angesehen
+
+### 2026-12-31 09:15 · Website
+
+- **Was:** Sterne je Aufgabe (drei ohne Hilfe, zwei mit Tipps, einer mit Lösung) und Käfersammlung auf der Startseite eingebaut. Jede Bug-Jagd bringt einen eigenen Käfer. „Neu anfangen“ klappt auch die Tipps wieder zu.
+- **Warum:** mehr Spielspaß, und die abgeschriebene Lösung soll nicht so viel zählen wie die eigene
+- **Wo:** `src/lib/progress.ts`, `src/components`, `src/art/Bug.vue`, `aufgaben`
+- **Ergebnis:** lokal, mit `pnpm test` geprüft, noch nicht im Browser angesehen
+
+### 2026-12-31 09:25 · Inhalt
+
+- **Was:** Wissenssnacks eingebaut, fünf je Sprache: kurzer Code mit überraschendem Ergebnis, erst raten, dann laufen lassen, dann Auflösung. Erreichbar unten an jedem Turm.
+- **Warum:** Wunsch nach kleinen Wissenshappen für jede Sprache
+- **Wo:** `snacks`, `src/lib/snacks.ts`, `src/components/SnackPanel.vue`
+- **Ergebnis:** lokal, alle Ausgaben mit `pnpm test` geprüft, noch nicht im Browser angesehen

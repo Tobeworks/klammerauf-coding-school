@@ -11,6 +11,7 @@ Am einfachsten kopierst du eine vorhandene Datei. Aufbau:
 ---
 titel: Mein Rätsel
 art: bug            (nur bei Bug-Jagd, sonst weglassen)
+kaefer: Mein Käfer  (nur bei Bug-Jagd: so heißt er in der Sammlung)
 ---
 Die Geschichte und was zu tun ist.
 

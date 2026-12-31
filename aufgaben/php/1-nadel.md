@@ -1,6 +1,7 @@
 ---
 titel: Die Nadel ganz vorn
 art: bug
+kaefer: Falscher Nullkäfer
 ---
 Der Elefant sucht Wörter in Sätzen. Steht das Wort ganz am Anfang, behauptet er, es sei nicht da.
 

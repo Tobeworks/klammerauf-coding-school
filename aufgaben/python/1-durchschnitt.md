@@ -1,6 +1,7 @@
 ---
 titel: Durchschnitt mit Knick
 art: bug
+kaefer: Abrundender Ganzzahlkäfer
 ---
 Die Funktion soll Schulnoten mitteln. Heraus kommen aber glatte Zahlen, und ohne Noten kracht es.
 

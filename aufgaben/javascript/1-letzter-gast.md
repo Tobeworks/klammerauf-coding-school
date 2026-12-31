@@ -1,6 +1,7 @@
 ---
 titel: Der vergessene Gast
 art: bug
+kaefer: Gemeiner Zaunpfahlkäfer
 ---
 Die Funktion zählt, wie viele Leute zur Party kommen. Leider bekommt der letzte Gast auf der Liste nie ein Stück Kuchen.
 

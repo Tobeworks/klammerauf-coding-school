@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { Shuffle } from '@lucide/vue';
+import { Shuffle, Star } from '@lucide/vue';
 import { computed } from 'vue';
 import Bug from '../art/Bug.vue';
 import { exercises } from '../lib/exercises';
 import { langs } from '../lib/languages';
-import { progress, streak } from '../lib/progress';
+import { progress, starsOf, streak } from '../lib/progress';
 import { exerciseLink } from '../lib/route';
 import { startSession } from '../lib/session';
+import BugCollection from './BugCollection.vue';
 import HeroFigure from './HeroFigure.vue';
 import LanguageTower from './LanguageTower.vue';
 import StreakBadge from './StreakBadge.vue';
 
 const solved = computed(() => exercises.filter((exercise) => progress.solved[exercise.id]).length);
+
+const stars = computed(() => exercises.reduce((sum, exercise) => sum + starsOf(exercise.id), 0));
 
 const teasing = computed(() => {
   if (!solved.value) return 'Hihi. Ich wohne in deinem Code. Fang mich doch!';
@@ -40,6 +43,10 @@ const play = () => (location.hash = exerciseLink(startSession()));
             10 Minuten üben
           </button>
           <StreakBadge v-if="streak" />
+          <p v-if="stars" class="flex items-center gap-1.5 font-bold whitespace-nowrap">
+            <Star class="size-6 fill-accent" aria-hidden="true" />
+            {{ stars }} von {{ exercises.length * 3 }}<span class="sr-only"> Sternen</span>
+          </p>
         </div>
       </div>
 
@@ -49,12 +56,15 @@ const play = () => (location.hash = exerciseLink(startSession()));
       </div>
     </header>
 
-    <main class="relative mt-auto pt-12">
-      <div class="absolute inset-x-0 bottom-0 -z-10 h-28 border-t-[0.1875rem] border-primary bg-grass" />
+    <main class="mt-auto pt-12">
       <h2 class="sr-only">Aufgaben nach Sprache</h2>
-      <div class="mx-auto grid max-w-7xl items-end gap-x-6 gap-y-12 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <LanguageTower v-for="lang in langs" :key="lang" :lang="lang" />
+      <div class="relative">
+        <div class="absolute inset-x-0 bottom-0 -z-10 h-28 border-t-[0.1875rem] border-primary bg-grass" />
+        <div class="mx-auto grid max-w-7xl items-end gap-x-6 gap-y-12 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+          <LanguageTower v-for="lang in langs" :key="lang" :lang="lang" />
+        </div>
       </div>
+      <BugCollection />
     </main>
   </div>
 </template>

@@ -1,6 +1,7 @@
 ---
 titel: Der Zettel, der nie leer wird
 art: bug
+kaefer: Anhänglicher Listenkäfer
 ---
 Jeder bekommt einen frischen Einkaufszettel. Trotzdem steht bei Ben plötzlich Annas Milch mit drauf.
 

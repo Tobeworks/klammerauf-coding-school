@@ -1,6 +1,7 @@
 ---
 titel: Vielleicht ist keiner da
 art: bug
+kaefer: Unsichtbarer Undefinedkäfer
 ---
 Der Hausmeister sucht die Klingel zu einer Wohnung. Bei leeren Wohnungen fällt das Programm die Treppe runter.
 

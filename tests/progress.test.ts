@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { exercises, parseExercise } from '../src/lib/exercises';
+import { bugHunts, exercises, parseExercise } from '../src/lib/exercises';
 
 const load = async (stored: string | null = null) => {
   vi.resetModules();
@@ -44,6 +44,44 @@ test('ohne Runde kommt die nächste ungelöste Aufgabe der Sprache', async () =>
   expect(nextExercise(own[0])?.id).toBe(own[2].id);
   for (const e of own) progress.solved[e.id] = '2026-03-01';
   expect(nextExercise(own[0])).toBeUndefined();
+});
+
+test('Sterne richten sich nach der Hilfe, das beste Ergebnis bleibt', async () => {
+  const { progress, markSolved, solutionHelp, starsOf } = await load();
+  const [exercise] = exercises;
+  expect(starsOf(exercise.id)).toBe(0);
+  progress.help[exercise.id] = solutionHelp(exercise);
+  expect(markSolved(exercise)).toBe(1);
+  progress.help[exercise.id] = exercise.tips.length;
+  expect(markSolved(exercise)).toBe(2);
+  delete progress.help[exercise.id];
+  expect(markSolved(exercise)).toBe(3);
+  progress.help[exercise.id] = 1;
+  expect(markSolved(exercise)).toBe(2);
+  expect(starsOf(exercise.id)).toBe(3);
+});
+
+test('alter Spielstand ohne Sterne bleibt gültig', async () => {
+  const { starsOf } = await load(JSON.stringify({ solved: { x: '2026-01-01' } }));
+  expect(starsOf('x')).toBe(1);
+});
+
+test('Snacks: erst Neues, dann das Älteste, nie zweimal denselben', async () => {
+  await load();
+  const { snacks, nextSnack, eatSnack } = await import('../src/lib/snacks');
+  const own = snacks.filter((s) => s.lang === 'python');
+  expect(new Set(snacks.map((s) => s.id)).size).toBe(snacks.length);
+  eatSnack(own[0].id);
+  expect(nextSnack('python').id).toBe(own[1].id);
+  own.forEach((s) => eatSnack(s.id));
+  expect(nextSnack('python').id).toBe(own[0].id);
+  expect(nextSnack('python', own[0].id).id).toBe(own[1].id);
+});
+
+test('jede Bug-Jagd hat einen eigenen Käfer', () => {
+  const names = bugHunts.map((e) => e.bug);
+  expect(names).not.toContain('Namenloser Käfer');
+  expect(new Set(names).size).toBe(names.length);
 });
 
 test('fehlerhafte Aufgaben sagen, was fehlt', () => {

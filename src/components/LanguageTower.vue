@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { Bug } from '@lucide/vue';
+import { Bug, Cookie } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { Lang } from '../engine/types';
 import { exercises } from '../lib/exercises';
 import { languages, levelName } from '../lib/languages';
-import { progress } from '../lib/progress';
-import { exerciseLink, playgroundLink } from '../lib/route';
+import { progress, starsOf } from '../lib/progress';
+import { exerciseLink, playgroundLink, snackLink } from '../lib/route';
+import { nextSnack } from '../lib/snacks';
 import HeroFigure from './HeroFigure.vue';
+import StarRow from './StarRow.vue';
 
 const { lang } = defineProps<{ lang: Lang }>();
 
@@ -36,7 +38,10 @@ const done = computed(() => own.every((exercise) => progress.solved[exercise.id]
             :class="['flex min-h-12 items-center gap-2.5 px-3 py-2 leading-snug font-semibold -outline-offset-4 hover:bg-lang-light', progress.solved[exercise.id] && 'bg-lang-light']"
           >
             <span aria-hidden="true" class="headline w-6 shrink-0 text-2xl">{{ progress.solved[exercise.id] ? '{}' : '{' }}</span>
-            <span class="min-w-0 flex-1">{{ exercise.title }}</span>
+            <span class="min-w-0 flex-1">
+              {{ exercise.title }}
+              <StarRow v-if="progress.solved[exercise.id]" :stars="starsOf(exercise.id)" class="[&_svg]:size-4" />
+            </span>
             <Bug v-if="exercise.bug" class="size-5 shrink-0 fill-bug" aria-hidden="true" />
             <span class="sr-only">{{ exercise.bug ? ', Bug-Jagd' : '' }}{{ progress.solved[exercise.id] ? ', gelöst' : '' }}</span>
           </a>
@@ -44,9 +49,12 @@ const done = computed(() => own.every((exercise) => progress.solved[exercise.id]
       </ul>
     </div>
 
-    <a :href="playgroundLink(lang)" class="ink flex w-full items-center justify-between gap-2 rounded-[0.875rem] bg-primary px-3 py-2.5 text-primary-fg hover:underline">
-      <span class="headline text-xl">{{ languages[lang].name }}</span>
-      <span class="text-sm font-semibold">Spielwiese</span>
-    </a>
+    <div class="w-full rounded-[0.875rem] bg-primary p-2.5 text-primary-fg">
+      <p class="headline text-center text-xl">{{ languages[lang].name }}</p>
+      <div class="mt-2 grid grid-cols-2 gap-2 text-primary">
+        <a :href="snackLink(nextSnack(lang).id)" class="btn btn-plain px-2"><Cookie class="size-5 fill-lang" aria-hidden="true" /> Snack</a>
+        <a :href="playgroundLink(lang)" class="btn btn-plain px-2">Spielwiese</a>
+      </div>
+    </div>
   </section>
 </template>

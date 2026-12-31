@@ -9,6 +9,7 @@ import { checkTypes, runTs } from '../src/engine/run-ts';
 import { MAX_STEPS, type Lang, type RawResult, type Request } from '../src/engine/types';
 import { finish, show } from '../src/engine/values';
 import { exercises } from '../src/lib/exercises';
+import { snacks } from '../src/lib/snacks';
 
 // Dieselben Laufzeiten wie im Browser, nur ohne Worker
 const engines = { javascript: runJs, typescript: runTs } as Record<Lang, (request: Request) => Promise<RawResult>>;
@@ -66,6 +67,13 @@ describe.each(exercises)('$id', ({ lang, start, solution, tests, types, tips }) 
     const failing = await run(lang, { code: start, trace: true, call: tests[0].call });
     expect(failing.steps.length).toBeGreaterThan(0);
   });
+});
+
+test.each(snacks)('$id gibt aus, was die Auflösung behauptet', async ({ lang, code, output }) => {
+  const result = await run(lang, { code });
+  expect(result.error).toBeUndefined();
+  expect(result.output.trim()).toBe(output);
+  if (lang === 'typescript') expect(checkTypes({ code, tests: [] }, libs)).toEqual([]);
 });
 
 /** Alles, was der Debugger verfolgen können muss: verschachtelte Funktionen, Schleifen ohne Klammern, Fehler. */
