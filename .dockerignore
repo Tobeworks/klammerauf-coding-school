@@ -1,0 +1,8 @@
+.git
+.github
+node_modules
+dist
+output
+public/laufzeit
+.env
+.DS_Store

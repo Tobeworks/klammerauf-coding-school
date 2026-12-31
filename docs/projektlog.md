@@ -47,3 +47,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Fehler, gemeldet beim ersten Ausprobieren
 - **Wo:** `src/engine/process-shim.ts`, `src/engine/instrument-php.ts`, `tests/browser.test.ts`
 - **Ergebnis:** behoben, kompletter PHP-Ablauf in einer nachgebauten Worker-Umgebung geprüft
+
+### 2026-12-31 09:20 · Website
+
+- **Was:** Veröffentlichung vorbereitet: Docker-Image, Webserver-Einstellungen mit Sicherheitsregeln und automatischer Bau bei jedem Push auf `main`. Python und PHP werden gepackt ausgeliefert.
+- **Warum:** Die Schule soll unter klammerauf.deploy.tobeworks.de erreichbar sein
+- **Wo:** `Dockerfile`, `nginx.conf`, `security-headers.conf`, `.github/workflows/docker-build.yml`, dazu die Cluster-Dateien im Netcup-Repo
+- **Ergebnis:** Build und Image lokal in Chrome geprüft, alle vier Sprachen und der Debugger laufen. Noch nicht online

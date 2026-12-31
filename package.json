@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
+  "packageManager": "pnpm@10.34.2",
   "scripts": {
     "runtimes": "node scripts/copy-runtimes.mjs",
     "dev": "pnpm runtimes && vite --open",
