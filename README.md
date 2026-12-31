@@ -8,6 +8,20 @@ Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Pyth
 
 *A playful, comic-style coding school that runs entirely in your browser. The interface and all exercises are in German.*
 
+## So sieht es aus
+
+![Startseite mit drei Türmen für JavaScript, TypeScript und Python, dazu Tagesserie und gesammelte Sterne](docs/bilder/start.webp)
+
+Rechts schreibst du deine Lösung, darunter zeigt der Debugger bei jedem Schritt, was in den Variablen steckt:
+
+![Aufgabe „Doppelte Socken“: links die Aufgabe, rechts der Code mit markierter Zeile, darunter der Debugger mit den Variablen](docs/bilder/werkstatt.webp)
+
+Und so am Handy, für die Mittagspause:
+
+| Turm aussuchen | Lösung schreiben | Sehen, was nicht stimmt |
+|---|---|---|
+| ![Python-Turm am Handy mit Sternen und Käfern](docs/bilder/handy-turm.webp) | ![Code am Handy, darunter die Leiste mit Klammern und Pfeilen](docs/bilder/handy-code.webp) | ![Ergebnis am Handy mit dem Hinweis „Alles da, nur die Reihenfolge stimmt nicht.“](docs/bilder/handy-ergebnis.webp) |
+
 ## Warum es das gibt
 
 Wer viel mit KI programmiert, tippt immer weniger selbst. Irgendwann muss man bei einer einfachen Schleife kurz überlegen. „Klammer auf!“ ist das Gegenmittel: hinsetzen, eine Aufgabe lösen, fertig. Hier hilft dir keine KI, sondern Tipps, ein Spickzettel und der Debugger.

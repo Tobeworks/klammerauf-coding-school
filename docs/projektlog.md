@@ -110,3 +110,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Die neuen Türme waren für die vorhandenen Sprachen gedacht, SQL darf bleiben. Beim Lösen soll man sehen, was falsch ist.
 - **Wo:** `aufgaben`, `snacks`, `src`, `public/vorschau.png`, `README.md`, GitHub-Repo
 - **Ergebnis:** alle Tests bestanden, in Chrome am Desktop und in Handygröße geprüft
+
+### 2026-12-31 13:57 · Dokumentation
+
+- **Was:** Fünf Screenshots in der README: Startseite und Debugger am Desktop, dazu Turm, Code und Ergebnis in der Handy-Ansicht
+- **Warum:** Auf GitHub soll man sofort sehen, wie die Schule aussieht
+- **Wo:** `README.md`, `docs/bilder`
+- **Ergebnis:** fertig, auf GitHub sichtbar nach dem nächsten Push
