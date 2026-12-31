@@ -132,4 +132,6 @@ Neue Aufgaben und Snacks sind willkommen. Gut sind sie, wenn sie in ein paar Min
 
 ## Lizenz
 
-Für dieses Projekt ist noch keine Lizenz festgelegt. Die verwendeten Pakete haben eigene Lizenzen, darunter Pyodide (MPL-2.0) und php-wasm (Apache-2.0 oder GPL-2.0). Die Schriften Lilita One und Recursive stehen unter der SIL Open Font License.
+[MIT](LICENSE), © 2026 Tobias Lorsbach. Du darfst den Code nutzen, ändern und weitergeben, solange der Lizenztext dabei bleibt.
+
+Die verwendeten Pakete haben eigene Lizenzen, darunter Pyodide (MPL-2.0) und php-wasm (Apache-2.0 oder GPL-2.0). Die Schriften Lilita One und Recursive stehen unter der SIL Open Font License.

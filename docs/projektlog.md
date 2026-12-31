@@ -33,3 +33,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Das Repo soll öffentlich werden
 - **Wo:** `README.md`, `docs/figuren.svg`
 - **Ergebnis:** fertig, eine Lizenz ist noch offen
+
+### 2026-12-31 09:10 · Sonstiges
+
+- **Was:** MIT-Lizenz auf Tobias Lorsbach angelegt, in README und package.json eingetragen
+- **Warum:** Das Repo soll öffentlich werden, andere sollen den Code nutzen dürfen
+- **Wo:** `LICENSE`, `README.md`, `package.json`
+- **Ergebnis:** fertig
