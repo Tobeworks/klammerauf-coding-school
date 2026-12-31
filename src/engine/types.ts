@@ -1,9 +1,10 @@
-export type Lang = 'javascript' | 'typescript' | 'python' | 'php';
+export type Lang = 'javascript' | 'typescript' | 'python' | 'php' | 'sql' | 'lua';
 
-/** Ein Wert aus einer der vier Sprachen, so wie der Debugger ihn zeichnet. */
+/** Ein Wert aus einer der Sprachen, so wie der Debugger ihn zeichnet. */
 export type Val =
   | { t: 'text' | 'zahl' | 'wahr' | 'leer' | 'code'; v: string }
-  | { t: 'liste' | 'map' | 'objekt'; n?: string; items: [string, Val][]; mehr?: number };
+  | { t: 'liste' | 'map' | 'objekt'; n?: string; items: [string, Val][]; mehr?: number }
+  | { t: 'tabelle'; cols: string[]; rows: Val[][]; mehr?: number };
 
 /** Ein Schnappschuss kurz vor einer Zeile. line 0 steht für den Aufruf von außen oder das Programmende. */
 export interface Step {

@@ -2,7 +2,7 @@
 
 Eine Aufgabe ist eine Markdown-Datei. Datei ablegen, fertig: Sie steht sofort im Turm.
 
-- **Ordner** = Sprache: `javascript`, `typescript`, `python`, `php`
+- **Ordner** = Sprache: `javascript`, `typescript`, `python`, `php`, `sql`, `lua`
 - **Dateiname** = `level-name.md`, zum Beispiel `2-mein-raetsel.md`. Level 4 und höher gehen auch, der Turm wächst dann.
 
 Am einfachsten kopierst du eine vorhandene Datei. Aufbau:
@@ -42,5 +42,7 @@ Kurze Erklärung in Markdown.
 Links und rechts vom `→` steht Code in der Sprache der Aufgabe. Verglichen wird streng: `3` und `3.0` sind verschieden.
 
 Bei TypeScript gibt es zusätzlich `## Typprüfung` mit Code, der beim Prüfen der Typen angehängt wird. `// @ts-expect-error` heißt dort: Die nächste Zeile muss TypeScript ablehnen.
+
+Bei SQL steht links eine Abfrage und rechts das erwartete Ergebnis, zum Beispiel `VALUES ('Ada', 3), ('Linus', 1)`. Links dürfen vorher auch Daten geändert werden, der nächste Test merkt davon nichts.
 
 `pnpm test` prüft alle Aufgaben: Die Lösung muss bestehen, der Startcode nicht.

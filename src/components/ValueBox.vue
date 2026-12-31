@@ -10,6 +10,21 @@ const COLORS = { text: 'text-code-text', zahl: 'text-code-number', wahr: 'text-c
 <template>
   <span v-if="'v' in value" :class="['code font-semibold break-words whitespace-pre-wrap', COLORS[value.t]]">{{ show(value) }}</span>
 
+  <span v-else-if="value.t === 'tabelle'" class="inline-flex max-w-full flex-col items-start gap-1">
+    <table v-if="value.cols.length" class="border-2 border-primary bg-surface">
+      <thead>
+        <tr><th v-for="col in value.cols" :key="col" scope="col" class="code border-b-2 border-primary bg-lang-light px-2 py-0.5 text-left font-bold not-first:border-l-2">{{ col }}</th></tr>
+      </thead>
+      <tbody>
+        <tr v-for="(row, i) in value.rows" :key="i" class="not-first:border-t-2 not-first:border-border">
+          <td v-for="(cell, j) in row" :key="j" class="border-primary px-2 py-0.5 not-first:border-l-2"><ValueBox :value="cell" /></td>
+        </tr>
+      </tbody>
+    </table>
+    <span v-if="!value.rows.length" class="text-sm text-secondary">keine Zeilen</span>
+    <span v-if="value.mehr" class="text-sm text-secondary">und {{ value.mehr }} weitere</span>
+  </span>
+
   <span v-else class="inline-flex max-w-full flex-col items-start gap-1">
     <span v-if="value.n" class="text-sm font-semibold text-secondary">{{ value.n }}</span>
     <span v-if="!value.items.length" class="code text-secondary">{{ value.t === 'liste' ? '[] leer' : '{} leer' }}</span>

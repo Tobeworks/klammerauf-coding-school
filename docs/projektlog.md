@@ -82,3 +82,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Das Repo soll auf GitHub gefunden und sofort verstanden werden
 - **Wo:** https://github.com/Tobeworks/klammerauf-coding-school
 - **Ergebnis:** fertig
+
+### 2026-12-31 10:28 · Inhalt
+
+- **Was:** Zwei neue Türme: SQL und Lua, je sechs Aufgaben und fünf Wissenssnacks, mit eigener Figur und Debugger. Damit gibt es 36 Aufgaben in sechs Sprachen und elf Bug-Jagden.
+- **Warum:** Wunsch nach weiteren Türmen
+- **Wo:** `aufgaben/sql`, `aufgaben/lua`, `snacks`, `src/engine`, `src/art`, neue Pakete `sql.js` und `wasmoon`
+- **Ergebnis:** alle Lösungen und Snacks mit `pnpm test` geprüft

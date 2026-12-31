@@ -1,7 +1,9 @@
 import type { Component } from 'vue';
 import JavaScriptHero from '../art/JavaScriptHero.vue';
+import LuaHero from '../art/LuaHero.vue';
 import PhpHero from '../art/PhpHero.vue';
 import PythonHero from '../art/PythonHero.vue';
+import SqlHero from '../art/SqlHero.vue';
 import TypeScriptHero from '../art/TypeScriptHero.vue';
 import type { Lang } from '../engine/types';
 
@@ -67,6 +69,29 @@ foreach ($dose as $sorte => $anzahl) {
     $rest = $anzahl - 1;
     echo "$sorte: noch $rest übrig\\n";
 }
+`,
+  },
+  sql: {
+    name: 'SQL',
+    hero: SqlHero,
+    file: 'code.sql',
+    playground: `CREATE TABLE dose (sorte TEXT, anzahl INTEGER);
+INSERT INTO dose VALUES ('Zimt', 3), ('Schoko', 5);
+
+UPDATE dose SET anzahl = anzahl - 1 WHERE sorte = 'Schoko';
+
+SELECT sorte, anzahl FROM dose ORDER BY anzahl DESC;
+`,
+  },
+  lua: {
+    name: 'Lua',
+    hero: LuaHero,
+    file: 'code.lua',
+    playground: `local dose = { 'Zimt', 'Schoko', 'Vanille' }
+
+for nummer, keks in ipairs(dose) do
+  print(nummer .. '. ' .. keks)
+end
 `,
   },
 };

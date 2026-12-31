@@ -3,7 +3,9 @@ import { indentWithTab } from '@codemirror/commands';
 import { javascript } from '@codemirror/lang-javascript';
 import { php } from '@codemirror/lang-php';
 import { python } from '@codemirror/lang-python';
-import { HighlightStyle, indentUnit, syntaxHighlighting } from '@codemirror/language';
+import { sql, SQLite } from '@codemirror/lang-sql';
+import { HighlightStyle, indentUnit, StreamLanguage, syntaxHighlighting } from '@codemirror/language';
+import { lua } from '@codemirror/legacy-modes/mode/lua';
 import { Prec, StateEffect, StateField, type Extension } from '@codemirror/state';
 import { Decoration, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
@@ -29,6 +31,8 @@ const LANGUAGES: Record<Lang, () => Extension> = {
   typescript: () => javascript({ typescript: true }),
   python: () => [python(), indentUnit.of('    ')],
   php: () => [php(), indentUnit.of('    ')],
+  sql: () => sql({ dialect: SQLite, upperCaseKeywords: true }),
+  lua: () => StreamLanguage.define(lua),
 };
 
 const theme = EditorView.theme({

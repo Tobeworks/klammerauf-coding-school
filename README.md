@@ -1,8 +1,8 @@
 # Klammer auf!
 
-![Die Figuren der Schule: JavaScript, TypeScript mit Schutzhelm, die Schlange Python, der Elefant PHP und ein Käfer](docs/figuren.svg)
+![Die Figuren der Schule: JavaScript, TypeScript mit Schutzhelm, die Schlange Python, der Elefant PHP, das Datenbankfass SQL, der Mond Lua und ein Käfer](docs/figuren.svg)
 
-Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python und PHP in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
+Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python, PHP, SQL und Lua in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
 
 **Gleich ausprobieren: [klammerauf.deploy.tobeworks.de](https://klammerauf.deploy.tobeworks.de)**
 
@@ -16,11 +16,11 @@ Die Schule richtet sich an Leute, die schon einmal programmiert haben und wieder
 
 ## Was drin ist
 
-- **24 Aufgaben in vier Sprachen und drei Leveln.** Jede Sprache ist ein Turm, die Level sind übereinandergestapelt. Gesperrt ist nichts.
-- **Bug-Jagden.** Sieben Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
+- **36 Aufgaben in sechs Sprachen und drei Leveln.** Jede Sprache ist ein Turm, die Level sind übereinandergestapelt. Gesperrt ist nichts.
+- **Bug-Jagden.** Elf Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
 - **Debugger mit Rückwärtsgang.** Er zeigt jeden Schritt mit allen Variablen und hält Endlosschleifen an.
 - **Sterne.** Drei gibt es ohne Hilfe, zwei mit Tipps, einen mit der Lösung. Das beste Ergebnis bleibt stehen.
-- **Wissenssnacks.** 20 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen.
+- **Wissenssnacks.** 30 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen.
 - **10-Minuten-Runde.** Drei gemischte Aufgaben mit Uhr. Ungelöstes und Leichtes kommt zuerst.
 - **Spielwiese.** Ein leerer Spielplatz je Sprache, ganz ohne Aufgabe.
 - **Hilfe.** Gestufte Tipps, ein Spickzettel zu jeder Aufgabe, Links zur passenden Stelle im Handbuch und deutsche Erklärungen zu häufigen Fehlermeldungen.
@@ -100,6 +100,8 @@ Es gibt keinen Server. Jede Sprache läuft in einem eigenen Web Worker, damit ei
 | JavaScript | dem Browser selbst | [acorn](https://github.com/acornjs/acorn) liest den Code, vor jede Anweisung kommt ein Aufruf |
 | TypeScript | wie JavaScript, die Typen prüft der [TypeScript](https://www.typescriptlang.org)-Compiler | [ts-blank-space](https://github.com/bloomberg/ts-blank-space) ersetzt Typen durch Leerzeichen, danach wie JavaScript |
 | Python 3.14 | [Pyodide](https://pyodide.org) | `sys.settrace` |
+| SQL | [SQLite](https://www.sqlite.org) über [sql.js](https://github.com/sql-js/sql.js) | vor jeder Anweisung werden alle Tabellen gelesen |
+| Lua 5.4 | [wasmoon](https://github.com/ceifa/wasmoon) | `debug.sethook` |
 | PHP 8.4 | [php-wasm](https://github.com/seanmorris/php-wasm) | [php-parser](https://github.com/glayzzle/php-parser) liest den Code, vor jede Anweisung kommt ein Aufruf |
 
 Der Debugger hält das Programm nicht wirklich an. Er zeichnet einen kompletten Lauf auf und spielt ihn ab, deshalb kann er zurückspulen.
@@ -121,6 +123,7 @@ Die Oberfläche ist mit [Vue](https://vuejs.org), [Vite](https://vite.dev), [Tai
 
 - Der Debugger zeichnet höchstens 2.000 Schritte auf. Ein normaler Lauf endet nach sechs Sekunden.
 - Eingaben mit `input()` und zusätzliche Pakete gibt es nicht. In PHP fehlt außerdem `mbstring`.
+- In Lua finden die Tests nur globale Funktionen, also ohne `local` davor. In SQL prüfen sie das Ergebnis einer Abfrage, zum Beispiel auf eine View.
 - TypeScript akzeptiert nur Syntax, die sich einfach entfernen lässt, also zum Beispiel kein `enum`.
 - Dein Code läuft im Browser, aber nicht in einer abgeschotteten Umgebung. Führ nichts Fremdes aus, dem du nicht traust.
 

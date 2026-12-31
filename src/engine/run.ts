@@ -9,6 +9,8 @@ const create: Record<Lang, () => Worker> = {
   typescript: () => new Worker(new URL('./ts.worker.ts', import.meta.url), { type: 'module' }),
   python: () => new Worker(new URL('./python.worker.ts', import.meta.url), { type: 'module' }),
   php: () => new Worker(new URL('./php.worker.ts', import.meta.url), { type: 'module' }),
+  sql: () => new Worker(new URL('./sql.worker.ts', import.meta.url), { type: 'module' }),
+  lua: () => new Worker(new URL('./lua.worker.ts', import.meta.url), { type: 'module' }),
 };
 
 interface Runtime {

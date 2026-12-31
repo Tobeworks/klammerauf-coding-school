@@ -23,7 +23,7 @@ const done = computed(() => own.every((exercise) => progress.solved[exercise.id]
 </script>
 
 <template>
-  <section :data-lang="lang" class="flex flex-col items-center" @pointerenter="visited = true" @pointerleave="visited = false">
+  <section :data-lang="lang" class="relative flex flex-col items-center before:absolute before:-inset-x-[100vw] before:-bottom-10 before:-z-10 before:h-28 before:border-t-[0.1875rem] before:border-primary before:bg-grass" @pointerenter="visited = true" @pointerleave="visited = false">
     <HeroFigure :figure="languages[lang].hero" :mood="visited || done ? 'happy' : 'calm'" class="-mb-1 w-32" />
 
     <div v-for="(floor, index) in floors" :key="floor.level" :class="[width(index), 'panel -mb-[0.1875rem] overflow-hidden']">

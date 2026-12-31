@@ -58,11 +58,8 @@ const play = () => (location.hash = exerciseLink(startSession()));
 
     <main class="mt-auto pt-12">
       <h2 class="sr-only">Aufgaben nach Sprache</h2>
-      <div class="relative">
-        <div class="absolute inset-x-0 bottom-0 -z-10 h-28 border-t-[0.1875rem] border-primary bg-grass" />
-        <div class="mx-auto grid max-w-7xl items-end gap-x-6 gap-y-12 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          <LanguageTower v-for="lang in langs" :key="lang" :lang="lang" />
-        </div>
+      <div class="mx-auto grid max-w-7xl items-end gap-x-8 gap-y-20 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        <LanguageTower v-for="lang in langs" :key="lang" :lang="lang" />
       </div>
       <BugCollection />
     </main>

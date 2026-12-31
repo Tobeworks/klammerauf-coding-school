@@ -1,10 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { PhpNode } from 'php-wasm/PhpNode';
 import { loadPyodide } from 'pyodide';
+import initSqlJs from 'sql.js/dist/sql-wasm.js';
 import { beforeAll, describe, expect, test } from 'vitest';
+import { LuaFactory } from 'wasmoon';
 import harness from '../src/engine/harness.py?raw';
 import { buildPhp, readPhp } from '../src/engine/php-script';
 import { runJs } from '../src/engine/run-js';
+import { runLua } from '../src/engine/run-lua';
+import { runSql } from '../src/engine/run-sql';
 import { checkTypes, runTs } from '../src/engine/run-ts';
 import { MAX_STEPS, type Lang, type RawResult, type Request } from '../src/engine/types';
 import { finish, show } from '../src/engine/values';
@@ -20,6 +24,11 @@ beforeAll(async () => {
   python.runPython(harness);
   const run = python.globals.get('run_request');
   engines.python = async (request) => JSON.parse(run(JSON.stringify(request), MAX_STEPS));
+
+  const sql = await initSqlJs();
+  engines.sql = (request) => runSql(sql, request);
+  const lua = new LuaFactory();
+  engines.lua = (request) => runLua(lua, request);
 
   const php = new PhpNode({ version: '8.4' });
   let output = '';
@@ -62,7 +71,7 @@ describe.each(exercises)('$id', ({ lang, start, solution, tests, types, tips }) 
       expect(traced.error).toBeUndefined();
       expect(traced.output).toBe(plain.output);
       expect(traced.steps.at(-1)!.ret).toEqual(plain.checks[0].got);
-      expect(traced.steps.some((step) => step.line > 0 && step.fn)).toBe(true);
+      expect(traced.steps.some((step) => step.line > 0 && (step.fn || lang === 'sql'))).toBe(true);
     }
     const failing = await run(lang, { code: start, trace: true, call: tests[0].call });
     expect(failing.steps.length).toBeGreaterThan(0);
@@ -77,7 +86,7 @@ test.each(snacks)('$id gibt aus, was die Auflösung behauptet', async ({ lang, c
 });
 
 /** Alles, was der Debugger verfolgen können muss: verschachtelte Funktionen, Schleifen ohne Klammern, Fehler. */
-const loops: Record<Lang, string> = {
+const loops: Record<Exclude<Lang, 'sql'>, string> = {
   javascript: `let s = 0;
 for (let i = 0; i < 3; i++) s += i;
 for (const x of [1, 2]) if (x > 1) s += x; else s -= x;
@@ -114,9 +123,22 @@ $add = function (int $z) use (&$s) { $s += $z; };
 switch ($n) { case 2: $add((new Box(3))->get()); break; default: $s = 0; }
 try { intdiv(1, 0); } catch (DivisionByZeroError $e) { $s += 5; } finally { $s += 1; }
 echo 'ä🙂 ', $s, "\\n";`,
+  lua: `s = 0
+for i = 1, 3 do s = s + i end
+local Box = {}
+Box.__index = Box
+function Box.new(v) return setmetatable({ v = v }, Box) end
+function Box:get() return self.v end
+local n = 2
+repeat n = n - 1 until n == 0
+while n < 2 do n = n + 1 end
+local co = coroutine.wrap(function(a) local b = coroutine.yield(a) return b end)
+s = s + co(1) + co(2)
+if not pcall(error, 'x') then s = s + Box.new(5):get() end
+print('ä🙂 ' .. s)`,
 };
 
-describe.each(Object.entries(loops) as [Lang, string][])('Debugger: %s', (lang, code) => {
+describe.each(Object.entries(loops) as [Exclude<Lang, 'sql'>, string][])('Debugger: %s', (lang, code) => {
   test('ändert das Programm nicht', async () => {
     const plain = await run(lang, { code });
     const traced = await run(lang, { code, trace: true });
@@ -129,15 +151,15 @@ describe.each(Object.entries(loops) as [Lang, string][])('Debugger: %s', (lang, 
   });
 
   test('hält Endlosschleifen an', async () => {
-    const endless = lang === 'python' ? 'n = 0\nwhile True:\n    n += 1' : lang === 'php' ? '<?php $n = 0; while (true) $n++;' : 'let n = 0; while (true) n++;';
+    const endless = lang === 'python' ? 'n = 0\nwhile True:\n    n += 1' : lang === 'php' ? '<?php $n = 0; while (true) $n++;'  : lang === 'lua' ? 'local n = 0\nwhile true do n = n + 1 end' : 'let n = 0; while (true) n++;';
     const result = await run(lang, { code: endless, trace: true });
     expect(result.stopped).toBe(true);
     expect(result.steps.length).toBe(MAX_STEPS);
   });
 
   test('nennt die Zeile eines Fehlers', async () => {
-    const broken = { javascript: '\nlet a = 1;\na.b.c;', typescript: '\nlet a: any = 1;\na.b.c;', python: '\na = 1\na.b', php: '<?php\n$a = 1;\nstrlen([]);' }[lang];
-    const syntax = { javascript: '\nlet = = 1', typescript: '\nlet = = 1', python: '\nif x\n  1', php: "<?php\nif (;" }[lang];
+    const broken = { javascript: '\nlet a = 1;\na.b.c;', typescript: '\nlet a: any = 1;\na.b.c;', python: '\na = 1\na.b', php: '<?php\n$a = 1;\nstrlen([]);', lua: '\nlocal a = 1\na.b.c()' }[lang];
+    const syntax = { javascript: '\nlet = = 1', typescript: '\nlet = = 1', python: '\nif x\n  1', php: "<?php\nif (;", lua: '\nif x x' }[lang];
     expect((await run(lang, { code: broken })).error?.line).toBe(3);
     expect((await run(lang, { code: broken, trace: true })).error?.line).toBe(3);
     expect((await run(lang, { code: syntax })).error?.line).toBe(2);
@@ -148,4 +170,34 @@ describe.each(Object.entries(loops) as [Lang, string][])('Debugger: %s', (lang, 
 test('Werte lesen sich wie Code', async () => {
   const { checks } = await run('javascript', { tests: [{ call: "[1, 'a', { b: null }]", expect: '0' }] });
   expect(show(checks[0].got!)).toBe('[1, "a", {b: null}]');
+});
+
+describe('SQL', () => {
+  test('Debugger zeigt nach jeder Anweisung die Tabellen', async () => {
+    const code = "CREATE TABLE t (n INTEGER, x TEXT);\n-- Kommentar; mit Semikolon\nINSERT INTO t VALUES (1, 'a;b'), (2, NULL);\nSELECT 'ä🙂' AS y;";
+    const plain = await run('sql', { code });
+    const { steps, output, error } = await run('sql', { code, trace: true });
+    expect(error).toBeUndefined();
+    expect(output).toBe(plain.output);
+    expect(steps.map((step) => step.line)).toEqual([1, 3, 4, 0]);
+    expect(steps.at(-1)!.out).toBe(output.length);
+    expect(show(steps[2].vars[0][1])).toBe("(1, 'a;b'), (2, NULL)");
+  });
+
+  test('nennt die Zeile eines Fehlers', async () => {
+    for (const trace of [false, true]) {
+      expect((await run('sql', { code: 'SELECT 1;\n\nSELECT x FROM weg;', trace })).error).toEqual({ message: 'SQL: no such table: weg', line: 3 });
+      expect((await run('sql', { code: 'SELECT 1;\nSELEKT 2;', trace })).error?.line).toBe(2);
+    }
+  });
+
+  test('Tests ändern die Daten nicht füreinander, die Reihenfolge zählt', async () => {
+    const tests = [
+      { call: 'DELETE FROM t; SELECT * FROM t', expect: 'SELECT 1 WHERE 0' },
+      { call: 'SELECT * FROM t', expect: 'VALUES (1), (2)' },
+      { call: 'SELECT * FROM t', expect: 'VALUES (2), (1)' },
+    ];
+    const { checks } = await run('sql', { code: 'CREATE TABLE t (n); INSERT INTO t VALUES (1), (2);', tests });
+    expect(checks.map((check) => check.ok)).toEqual([true, true, false]);
+  });
 });

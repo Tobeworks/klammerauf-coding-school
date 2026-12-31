@@ -18,7 +18,7 @@ export interface Exercise {
 }
 
 const HEADINGS = ['Start', 'Lösung', 'Tests', 'Tipps', 'Spickzettel', 'Handbuch', 'Typprüfung'];
-const LANGS: Lang[] = ['javascript', 'typescript', 'python', 'php'];
+const LANGS: Lang[] = ['javascript', 'typescript', 'python', 'php', 'sql', 'lua'];
 
 /** Liest eine Aufgabe aus Markdown. Sprache ist der Ordner, Level die erste Ziffer im Dateinamen. */
 export function parseExercise(path: string, source: string): Exercise {

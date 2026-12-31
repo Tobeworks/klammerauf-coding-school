@@ -12,6 +12,15 @@ const HINTS: [RegExp, string][] = [
   [/IndexError|KeyError/, 'Diese Stelle gibt es nicht. Listen zählen ab 0, und Schlüssel müssen genau passen.'],
   [/DivisionByZero|ZeroDivision/, 'Durch null wird geteilt. Welcher Wert ist da leer?'],
   [/must be of type|unsupported operand|can only concatenate/, 'Hier treffen zwei verschiedene Typen aufeinander, zum Beispiel Text und Zahl.'],
+  [/no such (table|column)/, 'Diese Tabelle oder Spalte gibt es nicht. Stimmt die Schreibweise? Text gehört in einfache Anführungszeichen.'],
+  [/ambiguous column/, 'Die Spalte gibt es in mehreren Tabellen. Schreib den Tabellennamen davor, etwa gaeste.name.'],
+  [/misuse of aggregate/, 'COUNT, SUM und Co. rechnen erst nach dem Gruppieren. Nach ihrem Ergebnis filterst du mit HAVING.'],
+  [/constraint failed/, 'Die Tabelle lehnt diese Daten ab, zum Beispiel weil etwas doppelt ist oder fehlt.'],
+  [/SQL: .*(syntax error|incomplete input)/, 'So kann SQL das nicht lesen. Meist fehlt ein Komma, eine Klammer oder das Semikolon davor.'],
+  [/attempt to index a nil/, 'Hier ist nil, also gar nichts da, worauf du zugreifen könntest. Der Debugger zeigt, woher das Nichts kommt.'],
+  [/attempt to call a nil/, 'Diese Funktion gibt es nicht. Stimmt der Name, und ist sie nicht aus Versehen local?'],
+  [/attempt to (perform arithmetic|concatenate|compare)/, 'Hier passt ein Wert nicht zur Rechnung, oft ist er nil oder vom falschen Typ.'],
+  [/stack overflow/, 'Die Funktion ruft sich immer weiter selbst auf. Es fehlt ein Fall, in dem sie aufhört.'],
   [/SyntaxError|ParseError|Parse error/, 'So kann die Sprache den Code nicht lesen. Meist fehlt eine Klammer, ein Komma oder ein Anführungszeichen, gern auch eine Zeile weiter oben.'],
 ];
 

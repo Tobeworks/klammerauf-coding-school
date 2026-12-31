@@ -24,6 +24,10 @@
   --color-typescript: #5f9bed;
   --color-python: #58b877;
   --color-php: #a992e6;
+  --color-sql: #ff9f4a;
+  --color-sql-light: #ffe6cc;
+  --color-lua: #f3a3c6;
+  --color-lua-light: #fde4ef;
 
   --color-code-keyword: #b92b22;
   --color-code-text: #1f7a43;
@@ -64,6 +68,8 @@
   [data-lang='typescript'] { --lang: var(--color-typescript); --lang-light: #dbe8fc; }
   [data-lang='python'] { --lang: var(--color-python); --lang-light: #d9f2e1; }
   [data-lang='php'] { --lang: var(--color-php); --lang-light: #ece5fc; }
+  [data-lang='sql'] { --lang: var(--color-sql); --lang-light: var(--color-sql-light); }
+  [data-lang='lua'] { --lang: var(--color-lua); --lang-light: var(--color-lua-light); }
 
   html {
     background: var(--color-background);
