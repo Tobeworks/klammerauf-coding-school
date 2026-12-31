@@ -1,4 +1,4 @@
-import Parser from 'php-parser';
+import PhpParser from 'php-parser';
 import { Inserts } from './inserts';
 
 // Baut in PHP Aufrufe von __s (Schritt) und __r (Rückgabe) ein. Die Variablen liefert get_defined_vars().
@@ -6,7 +6,9 @@ import { Inserts } from './inserts';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Node = any;
 
-const parser = new Parser({ parser: { extractDoc: false }, ast: { withPositions: true } });
+// Die mitgelieferten Typen kennen die Klasse nicht als Default-Export
+const Engine = PhpParser as unknown as new (options: object) => { parseCode(code: string, file: string): Node };
+const parser = new Engine({ parser: { extractDoc: false }, ast: { withPositions: true } });
 const DECLARATIONS = new Set(['function', 'class', 'interface', 'trait', 'enum', 'declare', 'namespace', 'usegroup', 'inline', 'nop']);
 
 const isNode = (value: unknown): value is Node => !!value && typeof (value as Node).kind === 'string';

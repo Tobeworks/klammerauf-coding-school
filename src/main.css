@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+/* static: Der Editor liest die Farben aus JavaScript, Tailwind könnte sie sonst weglassen */
+@theme static {
+  --color-*: initial;
+  --color-primary: #1f2347;
+  --color-primary-fg: #ffffff;
+  --color-secondary: #4d5378;
+  --color-accent: #ffcf33;
+  --color-accent-fg: #1f2347;
+  --color-background: #d9f1fb;
+  --color-surface: #ffffff;
+  --color-muted: #eef3f8;
+  --color-border: #c3cbdc;
+  --color-success: #1f7a43;
+  --color-success-light: #d9f2e1;
+  --color-error: #b92b22;
+  --color-error-light: #ffe3df;
+  --color-cherry: #ef5143;
+  --color-bug: #ff8f7d;
+  --color-grass: #8fd483;
+
+  --color-javascript: #ffcf33;
+  --color-typescript: #5f9bed;
+  --color-python: #58b877;
+  --color-php: #a992e6;
+
+  --color-code-keyword: #b92b22;
+  --color-code-text: #1f7a43;
+  --color-code-number: #8a4b00;
+  --color-code-function: #2355b0;
+  --color-code-type: #6440bd;
+  --color-code-comment: #626989;
+
+  --font-display: 'Lilita One', system-ui, sans-serif;
+  --font-body: 'Recursive Variable', system-ui, sans-serif;
+  --font-code: 'Recursive Variable', ui-monospace, monospace;
+
+  --animate-blink: blink 5s infinite;
+  --animate-pop: pop 0.75s linear(0, 0.0671, 0.215, 0.3869, 0.5505, 0.69, 0.8, 0.8814, 0.9381, 0.975, 0.9972, 1.0091, 1.0142, 1.0151, 1.0138, 1.0114, 1.0088, 1.0064, 1.0043, 1.0028, 1.0016, 1.0008, 1.0003, 1, 1) both;
+  --animate-changed: changed 0.9s ease-out;
+
+  @keyframes blink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    97.5% { transform: scaleY(0.08); }
+  }
+  @keyframes pop {
+    from { transform: scale(0) rotate(-24deg); }
+  }
+  @keyframes changed {
+    from { background-color: var(--color-accent); }
+  }
+}
+
+/* Farbe der aktuellen Sprache, gesetzt über data-lang */
+@theme inline {
+  --color-lang: var(--lang);
+  --color-lang-light: var(--lang-light);
+}
+
+@layer base {
+  :root,
+  [data-lang='javascript'] { --lang: var(--color-javascript); --lang-light: #fff3c9; }
+  [data-lang='typescript'] { --lang: var(--color-typescript); --lang-light: #dbe8fc; }
+  [data-lang='python'] { --lang: var(--color-python); --lang-light: #d9f2e1; }
+  [data-lang='php'] { --lang: var(--color-php); --lang-light: #ece5fc; }
+
+  html {
+    background: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-variation-settings: 'MONO' 0, 'CASL' 1;
+    font-weight: 450;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 0.1875rem solid var(--color-primary);
+    outline-offset: 0.1875rem;
+  }
+
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  select,
+  input[type='range'] {
+    cursor: pointer;
+  }
+  :disabled { cursor: not-allowed; }
+
+  /* Papierkorb aus dem HoldButton (Vorlage: ui.tobeworks.de) */
+  @keyframes bin-lid {
+    25%, 65% { transform: translateY(-2px) rotate(-38deg); }
+  }
+  @keyframes bin-paper {
+    0% { opacity: 0; transform: translate(5px, -9px) rotate(-30deg); }
+    25%, 85% { opacity: 1; }
+    100% { opacity: 0; transform: translate(0, 9px) rotate(50deg); }
+  }
+  [data-state='done'] [data-bin-lid] { animation: bin-lid 0.75s cubic-bezier(0.32, 0.72, 0, 1); }
+  [data-state='done'] [data-bin-paper] { animation: bin-paper 0.42s 0.16s cubic-bezier(0.4, 0, 0.8, 0.6) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/*
+  @utility Übersicht
+  ------------------
+  panel        — Comic-Kasten: weiße Fläche mit Tuschelinie
+  ink          — nur die Tuschelinie
+  headline     — Überschrift in der Comicschrift
+  comic-title  — großer Titel mit Kontur
+  bubble       — Sprechblase, Spitze unten links
+  btn          — Knopf, dazu btn-accent oder btn-plain
+  code         — Code im Fließtext und in Listen
+  prose-comic  — Text aus Markdown (Aufgabe, Tipps, Spickzettel)
+*/
+@utility ink {
+  border: 0.1875rem solid var(--color-primary);
+}
+@utility panel {
+  border: 0.1875rem solid var(--color-primary);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+}
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+@utility comic-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 11vw, 9rem);
+  line-height: 0.95;
+  color: var(--color-accent);
+  -webkit-text-stroke: 0.14em var(--color-primary);
+  paint-order: stroke fill;
+}
+@utility bubble {
+  position: relative;
+  border: 0.1875rem solid var(--color-primary);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -0.7rem;
+    bottom: 0.9rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: solid var(--color-primary);
+    border-width: 0 0 0.1875rem 0.1875rem;
+    background: inherit;
+    transform: skewY(-28deg);
+  }
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 1rem 0.5rem;
+  border: 0.1875rem solid var(--color-primary);
+  border-radius: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 -0.25rem 0 rgb(31 35 71 / 0.16);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+
+  &:active:not(:disabled) {
+    transform: translateY(0.125rem);
+    box-shadow: inset 0 0 0 rgb(31 35 71 / 0.16);
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+@utility btn-accent {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  @media (hover: hover) {
+    &:hover:not(:disabled) { background: #ffdc66; }
+  }
+}
+@utility btn-plain {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  @media (hover: hover) {
+    &:hover:not(:disabled) { background: var(--color-muted); }
+  }
+}
+@utility code {
+  font-family: var(--font-code);
+  font-variation-settings: 'MONO' 1, 'CASL' 1;
+  font-size: 0.9375rem;
+}
+@utility prose-comic {
+  overflow-wrap: break-word;
+
+  & > * + * { margin-top: 0.75rem; }
+  & a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.2rem;
+  }
+  & strong { font-weight: 750; }
+  & li + li { margin-top: 0.375rem; }
+  & code {
+    padding: 0.05rem 0.3rem;
+    border-radius: 0.375rem;
+    background: var(--lang-light);
+    font-family: var(--font-code);
+    font-variation-settings: 'MONO' 1, 'CASL' 1;
+    font-size: 0.9em;
+  }
+  & pre {
+    overflow-x: auto;
+    padding: 0.75rem;
+    border-radius: 0.625rem;
+    background: var(--lang-light);
+  }
+  & pre code { padding: 0; background: none; }
+}

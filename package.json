@@ -22,6 +22,7 @@
     "@fontsource-variable/recursive": "^6.0.2",
     "@fontsource/lilita-one": "^6.0.0",
     "@lezer/highlight": "^1.2.5",
+    "@lucide/vue": "^1.98.0",
     "acorn": "^8.19.2",
     "codemirror": "^6.0.2",
     "marked": "^18.4.5",
