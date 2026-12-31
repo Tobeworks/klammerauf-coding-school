@@ -2,7 +2,7 @@
 title: The gullible voucher
 tower: 2
 kind: bug
-bug: Gullible Equals Beetle
+bug: Gullible Equals Bug
 ---
 Someone paid with the code `1000`, although the voucher is called `1e3`. The elephant thought that was the same thing.
 

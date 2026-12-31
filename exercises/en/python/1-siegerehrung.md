@@ -2,7 +2,7 @@
 title: The vanished leaderboard
 tower: 2
 kind: bug
-bug: Silent Sorting Beetle
+bug: Silent Sorting Bug
 ---
 Everyone has handed in their points, and the leaderboard is gone. Instead of the best players, it just says `None`.
 

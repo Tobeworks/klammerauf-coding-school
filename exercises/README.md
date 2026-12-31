@@ -14,7 +14,7 @@ The easiest way is to copy an existing file. The headings are the same in both l
 title: My puzzle
 tower: 2         (only for the second tower, otherwise leave it out)
 kind: bug        (only for a bug hunt, otherwise leave it out)
-bug: My Beetle   (only for a bug hunt: its name in the collection)
+bug: My Bug   (only for a bug hunt: its name in the collection)
 ---
 The story and what there is to do.
 

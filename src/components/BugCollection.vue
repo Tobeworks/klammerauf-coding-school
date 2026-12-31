@@ -13,7 +13,7 @@ const caught = computed(() => bugHunts.filter((exercise) => progress.solved[exer
 <template>
   <section aria-labelledby="sammlung" class="bg-grass">
     <div class="mx-auto max-w-7xl px-5 pt-4 pb-12 lg:px-8">
-      <h2 id="sammlung" class="headline text-3xl">{{ t('Deine Käfersammlung', 'Your beetle collection') }}</h2>
+      <h2 id="sammlung" class="headline text-3xl">{{ t('Deine Käfersammlung', 'Your bug collection') }}</h2>
       <p class="mt-1 text-lg">{{ t(`${caught} von ${bugHunts.length} gefangen. Jede Bug-Jagd bringt dir einen neuen ins Glas.`, `${caught} of ${bugHunts.length} caught. Every bug hunt puts a new one in the jar.`) }}</p>
       <ul class="mt-6 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
         <li v-for="exercise in bugHunts" :key="exercise.id">

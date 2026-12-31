@@ -8,7 +8,7 @@ export interface Exercise {
   /** Each language may have several towers, set with `tower: 2` in the header */
   tower: number;
   title: string;
-  /** Bug hunts only: name of the beetle in the collection */
+  /** Bug hunts only: name of the bug in the collection */
   bug?: string;
   story: string;
   start: string;

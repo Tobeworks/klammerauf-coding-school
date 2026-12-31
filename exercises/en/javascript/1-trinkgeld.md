@@ -2,7 +2,7 @@
 title: The sticky plus
 tower: 2
 kind: bug
-bug: Sticky Plus Beetle
+bug: Sticky Plus Bug
 ---
 Twelve euros plus a three euro tip makes 123 euros, says the till. The guests are outraged.
 

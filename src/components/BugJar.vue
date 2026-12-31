@@ -4,7 +4,7 @@ import { bugHunts, type Exercise } from '../lib/exercises';
 
 const { exercise } = defineProps<{ exercise: Exercise; caught: boolean }>();
 
-// The language sets the color, the pattern tells beetles of one language apart
+// The language sets the color, the pattern tells bugs of one language apart
 const pattern = bugHunts.filter((e) => e.lang === exercise.lang).findIndex((e) => e.id === exercise.id) % 4;
 </script>
 

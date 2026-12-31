@@ -1,7 +1,7 @@
 ---
 title: The impatient till
 kind: bug
-bug: Impatient Promise Beetle
+bug: Impatient Promise Bug
 ---
 The till asks the warehouse for every price and should then tell you the total. But it always says `0`, whatever is in the basket.
 

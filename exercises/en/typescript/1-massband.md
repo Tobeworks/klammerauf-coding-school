@@ -2,7 +2,7 @@
 title: The tape measure
 tower: 2
 kind: bug
-bug: Shrugging Length Beetle
+bug: Shrugging Length Bug
 ---
 The tape measure counts characters. That works for words, but for numbers all you get is a shrug.
 

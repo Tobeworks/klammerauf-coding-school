@@ -1,7 +1,7 @@
 ---
 title: Maybe nobody's home
 kind: bug
-bug: Invisible Undefined Beetle
+bug: Invisible Undefined Bug
 ---
 The caretaker is looking for the doorbell of an apartment. With empty apartments, the program falls down the stairs.
 

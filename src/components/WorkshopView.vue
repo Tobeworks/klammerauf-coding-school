@@ -151,7 +151,7 @@ const hero = computed((): { mood: Mood; text: string } => {
   if (failure.value) return { mood: 'oh', text: t('Ich komme nicht hoch. Lad die Seite bitte neu.', 'I can’t get up. Please reload the page.') };
   if (busy.value) return { mood: 'think', text: ready.value ? t('Moment, ich rechne …', 'Hang on, I’m calculating …') : t(`Moment, ich wecke ${language.name} auf …`, `Hang on, I’m waking up ${language.name} …`) };
   if (debugging.value) return { mood: 'think', text: t('Spul vor und zurück. Gelb blinkt, was sich gerade geändert hat.', 'Step forwards and backwards. Whatever just changed flashes yellow.') };
-  if (solved.value) return { mood: 'happy', text: t('Das war sauber. Der Käfer sucht schon seine Koffer.', 'That was neat. The beetle is already packing its bags.') };
+  if (solved.value) return { mood: 'happy', text: t('Das war sauber. Der Käfer sucht schon seine Koffer.', 'That was neat. The bug is already packing its bags.') };
   if (result.value?.error) return { mood: 'oh', text: t('Ups, da ist etwas gestolpert. Die Meldung zeigt dir, wo.', 'Oops, something tripped. The message shows you where.') };
   if (result.value?.types?.length && result.value.checks.every((check) => check.ok)) return { mood: 'think', text: t('Es läuft! Nur die Typen passen noch nicht.', 'It runs! Only the types don’t fit yet.') };
   if (result.value && (exercise || writing.value)) {
@@ -164,7 +164,7 @@ const hero = computed((): { mood: Mood; text: string } => {
   if (snack) return answered.value ? { mood: 'happy', text: t('Und, richtig geraten?', 'So, did you guess right?') } : { mood: 'calm', text: t('Was kommt wohl heraus? Rate erst, dann drück „Los!“.', 'What will come out? Guess first, then press “Go!”.') };
   if (result.value) return { mood: 'happy', text: t('Läuft! Probier ruhig noch mehr aus.', 'It runs! Go ahead and try some more.') };
   if (!exercise) return { mood: 'happy', text: t('Hier gibt es keine Aufgabe und kein Falsch. Tob dich aus!', 'There is no task here and no wrong. Go wild!') };
-  return { mood: 'calm', text: exercise.bug ? t('Hier drin sitzt ein Käfer. Findest du ihn? Verbessere den Code direkt im Editor.', 'There is a beetle in here. Can you find it? Fix the code right in the editor.') : t('Lies dir die Aufgabe durch und schreib deine Lösung in den Editor.', 'Read the task and write your solution in the editor.') };
+  return { mood: 'calm', text: exercise.bug ? t('Hier drin sitzt ein Käfer. Findest du ihn? Verbessere den Code direkt im Editor.', 'There is a bug in here. Can you find it? Fix the code right in the editor.') : t('Lies dir die Aufgabe durch und schreib deine Lösung in den Editor.', 'Read the task and write your solution in the editor.') };
 });
 const bugIsHappy = computed(() => !!result.value && !solved.value && !debugging.value && !!exercise);
 

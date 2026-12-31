@@ -1,7 +1,7 @@
 ---
 title: The sticky reference
 kind: bug
-bug: Sticky Reference Beetle
+bug: Sticky Reference Bug
 ---
 First all prices are doubled, then they are merely counted. And yet the last price is wrong afterwards, although nobody touches it anymore.
 

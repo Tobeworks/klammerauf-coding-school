@@ -1,7 +1,7 @@
 ---
 title: Average with a kink
 kind: bug
-bug: Round-Down Integer Beetle
+bug: Round-Down Integer Bug
 ---
 The function should average test scores. But it only returns whole numbers, and without any scores it crashes.
 

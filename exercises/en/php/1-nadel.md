@@ -1,7 +1,7 @@
 ---
 title: The needle right at the front
 kind: bug
-bug: False Zero Beetle
+bug: False Zero Bug
 ---
 The elephant looks for words in sentences. If the word is right at the beginning, he claims it isn't there.
 

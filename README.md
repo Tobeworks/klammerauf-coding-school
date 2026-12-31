@@ -1,6 +1,6 @@
 # Klammer auf!
 
-![The characters of the school: JavaScript, TypeScript with a hard hat, Python the snake, PHP the elephant, SQL the database barrel and a beetle](docs/characters.svg)
+![The characters of the school: JavaScript, TypeScript with a hard hat, Python the snake, PHP the elephant, SQL the database barrel and a bug](docs/characters.svg)
 
 A coding school for in between. Practice JavaScript, TypeScript, Python, PHP and SQL in ten-minute bites, right in your browser, with a debugger that can also rewind. “Klammer auf!” is German for “open bracket!”
 
@@ -18,7 +18,7 @@ And on your phone, for the lunch break:
 
 | Pick a tower | Write your solution | See what's wrong |
 |---|---|---|
-| ![The Python tower on a phone, with stars and beetles](docs/images/phone-tower.webp) | ![Code on a phone, with a row of brackets and arrows below](docs/images/phone-code.webp) | ![The result on a phone with the hint “Everything is there, only the order is wrong.”](docs/images/phone-result.webp) |
+| ![The Python tower on a phone, with stars and bugs](docs/images/phone-tower.webp) | ![Code on a phone, with a row of brackets and arrows below](docs/images/phone-code.webp) | ![The result on a phone with the hint “Everything is there, only the order is wrong.”](docs/images/phone-result.webp) |
 
 ## Why it exists
 
@@ -30,7 +30,7 @@ The school is for people who have programmed before and want to get back into it
 
 - **54 exercises in five programming languages and three levels.** Every language has its towers, with the levels stacked on top of each other. Nothing is locked.
 - **English and German.** Switch at the top of the home page. The code in the exercises is translated too, and your progress counts in both. German is the default.
-- **Bug hunts.** 14 exercises are broken code with real classics, such as the sticky reference in PHP or the mutable default value in Python. Every bug you find ends up as a beetle in your collection.
+- **Bug hunts.** 14 exercises are broken code with real classics, such as the sticky reference in PHP or the mutable default value in Python. Every bug you find ends up in your bug collection.
 - **A debugger with reverse gear.** It shows every step with all variables and stops endless loops.
 - **Stars.** Three without help, two with hints, one with the solution. Your best result is kept.
 - **Knowledge snacks.** 25 short snippets with a surprising result: guess, run, read the answer. Then it's your turn: change the code until the output is right, and see line by line what still differs.

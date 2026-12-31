@@ -1,7 +1,7 @@
 ---
 title: The list that never gets empty
 kind: bug
-bug: Clingy List Beetle
+bug: Clingy List Bug
 ---
 Everyone gets a fresh shopping list. And yet Anna's milk suddenly turns up on Ben's.
 

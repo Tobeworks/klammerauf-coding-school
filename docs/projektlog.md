@@ -124,3 +124,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Das öffentliche Repo soll auch für Leute ohne Deutschkenntnisse verständlich sein
 - **Wo:** `src`, `tests`, `exercises` (vorher `aufgaben`), `snacks`, `docs/images` (vorher `docs/bilder`), `README.md`, GitHub-Repo
 - **Ergebnis:** 470 Tests bestanden, in Chrome beide Sprachen und das Umschalten geprüft. Online nach dem nächsten Push.
+
+### 2026-12-31 14:11 · Inhalt
+
+- **Was:** In der englischen Fassung heißt die Käfersammlung jetzt „bug collection“, die Käfer tragen „Bug“ im Namen
+- **Warum:** „Bug“ ist im Englischen das übliche Wort und behält das Wortspiel
+- **Wo:** `src`, `exercises/en`, `README.md`
+- **Ergebnis:** fertig, online nach dem nächsten Push

@@ -2,7 +2,7 @@
 title: The silent duck
 tower: 2
 kind: bug
-bug: Pushy Exclamation Beetle
+bug: Pushy Exclamation Bug
 ---
 A duck has moved into the barn, but it doesn't make a sound. TypeScript would have noticed, but someone shut it up with `!`.
 

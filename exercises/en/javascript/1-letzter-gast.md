@@ -1,7 +1,7 @@
 ---
 title: The forgotten guest
 kind: bug
-bug: Common Fencepost Beetle
+bug: Common Fencepost Bug
 ---
 The function counts how many people are coming to the party. Sadly, the last guest on the list never gets a slice of cake.
 

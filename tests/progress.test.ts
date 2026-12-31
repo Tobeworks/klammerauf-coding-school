@@ -78,7 +78,7 @@ test('snacks: new first, then the oldest, never the same twice', async () => {
   expect(nextSnack('python', own[0].id).id).toBe(own[1].id);
 });
 
-test('every bug hunt has its own beetle', () => {
+test('every bug hunt has its own bug', () => {
   for (const locale of ['de', 'en'] as const) {
     const names = exercisesIn(locale).flatMap((e) => e.bug ?? []);
     expect(new Set(names).size).toBe(names.length);
