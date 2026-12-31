@@ -4,6 +4,8 @@ export interface Exercise {
   id: string;
   lang: Lang;
   level: number;
+  /** Jede Sprache darf mehrere Türme haben, im Kopf mit „turm: 2“ */
+  tower: number;
   title: string;
   /** Nur bei Bug-Jagden: Name des Käfers in der Sammlung */
   bug?: string;
@@ -18,7 +20,7 @@ export interface Exercise {
 }
 
 const HEADINGS = ['Start', 'Lösung', 'Tests', 'Tipps', 'Spickzettel', 'Handbuch', 'Typprüfung'];
-const LANGS: Lang[] = ['javascript', 'typescript', 'python', 'php', 'sql', 'lua'];
+const LANGS: Lang[] = ['javascript', 'typescript', 'python', 'php', 'sql'];
 
 /** Liest eine Aufgabe aus Markdown. Sprache ist der Ordner, Level die erste Ziffer im Dateinamen. */
 export function parseExercise(path: string, source: string): Exercise {
@@ -45,6 +47,7 @@ export function parseExercise(path: string, source: string): Exercise {
     id: `${lang}/${level}-${name}`,
     lang: lang as Lang,
     level: Number(level),
+    tower: Number(meta.turm ?? 1) || fail('„turm“ muss eine Zahl ab 1 sein.'),
     title: meta.titel ?? fail('Im Kopf fehlt „titel“.'),
     bug: meta.art === 'bug' ? (meta.kaefer ?? 'Namenloser Käfer') : undefined,
     story: parts[0].trim(),
@@ -63,7 +66,7 @@ const files = import.meta.glob<string>('/aufgaben/**/*.md', { query: '?raw', imp
 export const exercises = Object.entries(files)
   .filter(([path]) => !path.endsWith('README.md'))
   .map(([path, source]) => parseExercise(path, source))
-  .sort((a, b) => a.id.localeCompare(b.id));
+  .sort((a, b) => a.lang.localeCompare(b.lang) || a.tower - b.tower || a.id.localeCompare(b.id));
 
 export const bugHunts = exercises.filter((exercise) => exercise.bug);
 

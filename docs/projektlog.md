@@ -103,3 +103,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Ein Turm soll in der Mittagspause am Handy lösbar sein, und bei den Snacks soll man selbst schreiben können
 - **Wo:** `src/components`, `src/lib`, `snacks`, `README.md`
 - **Ergebnis:** 198 Tests bestanden, in Chrome in Handygröße und am Desktop durchgespielt. Auf einem echten Handy noch nicht geprüft.
+
+### 2026-12-31 10:40 · Inhalt
+
+- **Was:** JavaScript, TypeScript, Python und PHP haben je einen zweiten Turm mit sechs neuen Aufgaben. Lua ist wieder entfernt. Es gibt jetzt 54 Aufgaben in fünf Sprachen, 14 Bug-Jagden und 25 Wissenssnacks. Bei falschen Ergebnissen erklärt ein Satz, was daran nicht stimmt. Vorschaubild und GitHub-Beschreibung sind angepasst.
+- **Warum:** Die neuen Türme waren für die vorhandenen Sprachen gedacht, SQL darf bleiben. Beim Lösen soll man sehen, was falsch ist.
+- **Wo:** `aufgaben`, `snacks`, `src`, `public/vorschau.png`, `README.md`, GitHub-Repo
+- **Ergebnis:** alle Tests bestanden, in Chrome am Desktop und in Handygröße geprüft

@@ -64,8 +64,8 @@ const play = () => (location.hash = exerciseLink(startSession()));
       </nav>
       <!-- Auf dem Handy liegen die Türme nebeneinander zum Wischen, der Rasen gehört dann zum Rahmen statt zum Turm -->
       <div class="relative max-sm:before:absolute max-sm:before:inset-x-0 max-sm:before:bottom-0 max-sm:before:-z-10 max-sm:before:h-28 max-sm:before:border-t-[0.1875rem] max-sm:before:border-primary max-sm:before:bg-grass">
-        <div class="mx-auto flex max-w-7xl snap-x snap-mandatory items-end gap-x-4 overflow-x-auto px-8 pb-10 motion-safe:scroll-smooth sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-20 sm:overflow-visible sm:px-5 lg:grid-cols-3 lg:px-8">
-          <LanguageTower v-for="lang in langs" :id="`turm-${lang}`" :key="lang" :lang="lang" class="max-sm:w-full max-sm:shrink-0 max-sm:snap-center" />
+        <div class="mx-auto flex max-w-7xl snap-x snap-mandatory items-end gap-x-4 overflow-x-auto px-8 pb-10 motion-safe:scroll-smooth sm:flex-wrap sm:justify-center sm:gap-x-8 sm:gap-y-20 sm:overflow-visible sm:px-5 lg:px-8">
+          <LanguageTower v-for="lang in langs" :id="`turm-${lang}`" :key="lang" :lang="lang" class="w-full shrink-0 max-sm:snap-center sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]" />
         </div>
       </div>
       <BugCollection />

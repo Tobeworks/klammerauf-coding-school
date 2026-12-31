@@ -3,11 +3,9 @@ import { PhpNode } from 'php-wasm/PhpNode';
 import { loadPyodide } from 'pyodide';
 import initSqlJs from 'sql.js/dist/sql-wasm.js';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { LuaFactory } from 'wasmoon';
 import harness from '../src/engine/harness.py?raw';
 import { buildPhp, readPhp } from '../src/engine/php-script';
 import { runJs } from '../src/engine/run-js';
-import { runLua } from '../src/engine/run-lua';
 import { runSql } from '../src/engine/run-sql';
 import { checkTypes, runTs } from '../src/engine/run-ts';
 import { MAX_STEPS, type Lang, type RawResult, type Request } from '../src/engine/types';
@@ -27,8 +25,6 @@ beforeAll(async () => {
 
   const sql = await initSqlJs();
   engines.sql = (request) => runSql(sql, request);
-  const lua = new LuaFactory();
-  engines.lua = (request) => runLua(lua, request);
 
   const php = new PhpNode({ version: '8.4' });
   let output = '';
@@ -143,19 +139,6 @@ $add = function (int $z) use (&$s) { $s += $z; };
 switch ($n) { case 2: $add((new Box(3))->get()); break; default: $s = 0; }
 try { intdiv(1, 0); } catch (DivisionByZeroError $e) { $s += 5; } finally { $s += 1; }
 echo 'ä🙂 ', $s, "\\n";`,
-  lua: `s = 0
-for i = 1, 3 do s = s + i end
-local Box = {}
-Box.__index = Box
-function Box.new(v) return setmetatable({ v = v }, Box) end
-function Box:get() return self.v end
-local n = 2
-repeat n = n - 1 until n == 0
-while n < 2 do n = n + 1 end
-local co = coroutine.wrap(function(a) local b = coroutine.yield(a) return b end)
-s = s + co(1) + co(2)
-if not pcall(error, 'x') then s = s + Box.new(5):get() end
-print('ä🙂 ' .. s)`,
 };
 
 describe.each(Object.entries(loops) as [Exclude<Lang, 'sql'>, string][])('Debugger: %s', (lang, code) => {
@@ -171,15 +154,15 @@ describe.each(Object.entries(loops) as [Exclude<Lang, 'sql'>, string][])('Debugg
   });
 
   test('hält Endlosschleifen an', async () => {
-    const endless = lang === 'python' ? 'n = 0\nwhile True:\n    n += 1' : lang === 'php' ? '<?php $n = 0; while (true) $n++;'  : lang === 'lua' ? 'local n = 0\nwhile true do n = n + 1 end' : 'let n = 0; while (true) n++;';
+    const endless = lang === 'python' ? 'n = 0\nwhile True:\n    n += 1' : lang === 'php' ? '<?php $n = 0; while (true) $n++;' : 'let n = 0; while (true) n++;';
     const result = await run(lang, { code: endless, trace: true });
     expect(result.stopped).toBe(true);
     expect(result.steps.length).toBe(MAX_STEPS);
   });
 
   test('nennt die Zeile eines Fehlers', async () => {
-    const broken = { javascript: '\nlet a = 1;\na.b.c;', typescript: '\nlet a: any = 1;\na.b.c;', python: '\na = 1\na.b', php: '<?php\n$a = 1;\nstrlen([]);', lua: '\nlocal a = 1\na.b.c()' }[lang];
-    const syntax = { javascript: '\nlet = = 1', typescript: '\nlet = = 1', python: '\nif x\n  1', php: "<?php\nif (;", lua: '\nif x x' }[lang];
+    const broken = { javascript: '\nlet a = 1;\na.b.c;', typescript: '\nlet a: any = 1;\na.b.c;', python: '\na = 1\na.b', php: '<?php\n$a = 1;\nstrlen([]);' }[lang];
+    const syntax = { javascript: '\nlet = = 1', typescript: '\nlet = = 1', python: '\nif x\n  1', php: "<?php\nif (;" }[lang];
     expect((await run(lang, { code: broken })).error?.line).toBe(3);
     expect((await run(lang, { code: broken, trace: true })).error?.line).toBe(3);
     expect((await run(lang, { code: syntax })).error?.line).toBe(2);

@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
             :exercise="exercise"
             :next-link="snack ? snackLink(nextSnack(lang, snack.id).id) : next ? exerciseLink(next.id) : '#/'"
             :next-label="snack ? 'Noch ein Snack' : nextLabel"
-            :class="['flex-1', bugIsHappy && 'pb-24']"
+            :class="['flex-1', bugIsHappy && 'lg:pb-24']"
             @debug="debug"
           />
           <ol v-else-if="exercise && !busy && !failure && !result" class="m-auto max-w-md list-decimal space-y-2 p-6 pl-12 text-lg marker:font-bold">
@@ -252,7 +252,7 @@ onBeforeUnmount(() => {
             <template v-if="busy">Läuft …</template>
             <template v-else>Drück „Los!“, dann steht hier, was dein Code macht. Mit „Debuggen“ schaust du ihm Zeile für Zeile dabei zu.</template>
           </p>
-          <HeroFigure v-if="bugIsHappy" :figure="BugFigure" mood="happy" class="pointer-events-none absolute right-5 -bottom-6 w-24" />
+          <HeroFigure v-if="bugIsHappy" :figure="BugFigure" mood="happy" class="pointer-events-none absolute right-5 -bottom-6 w-24 max-lg:hidden" />
         </div>
       </div>
     </main>

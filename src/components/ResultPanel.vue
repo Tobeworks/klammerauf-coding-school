@@ -3,6 +3,7 @@ import { BugPlay, Check, X } from '@lucide/vue';
 import { computed } from 'vue';
 import type { Result } from '../engine/types';
 import { show } from '../engine/values';
+import { explain, explainDifference } from '../lib/explain';
 import type { Exercise } from '../lib/exercises';
 import type { OutputLine } from '../lib/snacks';
 import BugJar from './BugJar.vue';
@@ -54,18 +55,20 @@ const burst = Array.from({ length: 28 }, (_, i) => {
     </div>
 
     <ul v-if="checks.length" class="space-y-2">
-      <li v-for="check in checks" :key="check.call" :class="['flex items-start gap-3 rounded-lg px-3 py-2', check.ok ? 'bg-success-light' : 'bg-error-light']">
+      <li v-for="check in checks" :key="check.call" :class="['flex items-start max-sm:flex-wrap gap-3 rounded-lg px-3 py-2', check.ok ? 'bg-success-light' : 'bg-error-light']">
         <Check v-if="check.ok" class="mt-0.5 size-5 shrink-0 text-success" :stroke-width="4" aria-hidden="true" />
         <X v-else class="mt-0.5 size-5 shrink-0 text-error" :stroke-width="4" aria-hidden="true" />
         <div class="min-w-0 flex-1">
           <p class="code break-words"><span class="sr-only">{{ check.ok ? 'Bestanden:' : 'Nicht bestanden:' }}</span> {{ check.call }}</p>
           <p v-if="check.error" class="code break-words text-error">{{ check.error }}</p>
-          <p v-else-if="!check.ok && check.got && check.want" class="break-words">
+          <p v-if="check.error && explain(check.error)" class="font-semibold">{{ explain(check.error) }}</p>
+          <p v-if="!check.error && !check.ok && check.got && check.want" class="break-words">
             erwartet <span class="code font-semibold">{{ show(check.want) }}</span
             >, bekommen <span class="code font-semibold text-error">{{ show(check.got) }}</span>
+            <strong v-if="explainDifference(check.want, check.got)" class="block font-semibold">{{ explainDifference(check.want, check.got) }}</strong>
           </p>
         </div>
-        <button v-if="!check.ok" type="button" class="btn btn-plain px-3" :aria-label="`${check.call} im Debugger ansehen`" @click="$emit('debug', check.call)">
+        <button v-if="!check.ok" type="button" class="btn btn-plain px-3 max-sm:w-full" :aria-label="`${check.call} im Debugger ansehen`" @click="$emit('debug', check.call)">
           <BugPlay class="size-5" aria-hidden="true" /> Ansehen
         </button>
       </li>

@@ -1,4 +1,4 @@
-export type Lang = 'javascript' | 'typescript' | 'python' | 'php' | 'sql' | 'lua';
+export type Lang = 'javascript' | 'typescript' | 'python' | 'php' | 'sql';
 
 /** Ein Wert aus einer der Sprachen, so wie der Debugger ihn zeichnet. */
 export type Val =

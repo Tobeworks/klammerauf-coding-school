@@ -1,8 +1,8 @@
 # Klammer auf!
 
-![Die Figuren der Schule: JavaScript, TypeScript mit Schutzhelm, die Schlange Python, der Elefant PHP, das Datenbankfass SQL, der Mond Lua und ein Käfer](docs/figuren.svg)
+![Die Figuren der Schule: JavaScript, TypeScript mit Schutzhelm, die Schlange Python, der Elefant PHP, das Datenbankfass SQL und ein Käfer](docs/figuren.svg)
 
-Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python, PHP, SQL und Lua in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
+Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python, PHP und SQL in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
 
 **Gleich ausprobieren: [klammerauf.deploy.tobeworks.de](https://klammerauf.deploy.tobeworks.de)**
 
@@ -16,15 +16,16 @@ Die Schule richtet sich an Leute, die schon einmal programmiert haben und wieder
 
 ## Was drin ist
 
-- **36 Aufgaben in sechs Sprachen und drei Leveln.** Jede Sprache ist ein Turm, die Level sind übereinandergestapelt. Gesperrt ist nichts.
-- **Bug-Jagden.** Elf Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
+- **54 Aufgaben in fünf Sprachen und drei Leveln.** Jede Sprache hat ihre Türme, darin sind die Level übereinandergestapelt. Gesperrt ist nichts.
+- **Bug-Jagden.** 14 Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
 - **Debugger mit Rückwärtsgang.** Er zeigt jeden Schritt mit allen Variablen und hält Endlosschleifen an.
 - **Sterne.** Drei gibt es ohne Hilfe, zwei mit Tipps, einen mit der Lösung. Das beste Ergebnis bleibt stehen.
-- **Wissenssnacks.** 30 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen. Danach heißt es „Jetzt du“: Du änderst den Code selbst, bis die Ausgabe stimmt, und siehst Zeile für Zeile, was noch abweicht.
+- **Wissenssnacks.** 25 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen. Danach heißt es „Jetzt du“: Du änderst den Code selbst, bis die Ausgabe stimmt, und siehst Zeile für Zeile, was noch abweicht.
 - **Auch am Handy.** Aufgabe, Code und Ergebnis liegen auf eigenen Reitern, „Los!“ ist immer in Reichweite, und über der Tastatur gibt es eine Leiste mit Klammern und Sonderzeichen.
 - **10-Minuten-Runde.** Drei gemischte Aufgaben mit Uhr. Ungelöstes und Leichtes kommt zuerst.
 - **Spielwiese.** Ein leerer Spielplatz je Sprache, ganz ohne Aufgabe.
 - **Hilfe.** Gestufte Tipps, ein Spickzettel zu jeder Aufgabe, Links zur passenden Stelle im Handbuch und deutsche Erklärungen zu häufigen Fehlermeldungen.
+- **Klare Rückmeldung.** Stimmt ein Ergebnis nicht, siehst du, was erwartet war, was herauskam und woran es liegt, etwa „Alles da, nur die Reihenfolge stimmt nicht.“
 - **Tagesserie.** Die Flamme zählt, wie viele Tage am Stück du geübt hast.
 
 ## Loslegen
@@ -69,7 +70,7 @@ aufgaben/
     2-mein-raetsel.md    ← Level 2
 ```
 
-Die Ziffer am Anfang ist das Level. Mit einer 4 wächst der Turm um ein Stockwerk. Der genaue Aufbau steht in [aufgaben/README.md](aufgaben/README.md), am einfachsten kopierst du eine vorhandene Datei.
+Die Ziffer am Anfang ist das Level. Mit einer 4 wächst der Turm um ein Stockwerk, mit `turm: 2` im Kopf der Datei steht die Aufgabe im zweiten Turm der Sprache. Der genaue Aufbau steht in [aufgaben/README.md](aufgaben/README.md), am einfachsten kopierst du eine vorhandene Datei.
 
 `pnpm test` prüft jede Aufgabe automatisch: Die Musterlösung muss alle Tests bestehen, der Startcode darf es noch nicht.
 
@@ -116,7 +117,6 @@ Es gibt keinen Server. Jede Sprache läuft in einem eigenen Web Worker, damit ei
 | TypeScript | wie JavaScript, die Typen prüft der [TypeScript](https://www.typescriptlang.org)-Compiler | [ts-blank-space](https://github.com/bloomberg/ts-blank-space) ersetzt Typen durch Leerzeichen, danach wie JavaScript |
 | Python 3.14 | [Pyodide](https://pyodide.org) | `sys.settrace` |
 | SQL | [SQLite](https://www.sqlite.org) über [sql.js](https://github.com/sql-js/sql.js) | vor jeder Anweisung werden alle Tabellen gelesen |
-| Lua 5.4 | [wasmoon](https://github.com/ceifa/wasmoon) | `debug.sethook` |
 | PHP 8.4 | [php-wasm](https://github.com/seanmorris/php-wasm) | [php-parser](https://github.com/glayzzle/php-parser) liest den Code, vor jede Anweisung kommt ein Aufruf |
 
 Der Debugger hält das Programm nicht wirklich an. Er zeichnet einen kompletten Lauf auf und spielt ihn ab, deshalb kann er zurückspulen.
@@ -138,7 +138,7 @@ Die Oberfläche ist mit [Vue](https://vuejs.org), [Vite](https://vite.dev), [Tai
 
 - Der Debugger zeichnet höchstens 2.000 Schritte auf. Ein normaler Lauf endet nach sechs Sekunden.
 - Eingaben mit `input()` und zusätzliche Pakete gibt es nicht. In PHP fehlt außerdem `mbstring`.
-- In Lua finden die Tests nur globale Funktionen, also ohne `local` davor. In SQL prüfen sie das Ergebnis einer Abfrage, zum Beispiel auf eine View.
+- In SQL prüfen die Tests das Ergebnis einer Abfrage, zum Beispiel auf eine View.
 - TypeScript akzeptiert nur Syntax, die sich einfach entfernen lässt, also zum Beispiel kein `enum`.
 - Dein Code läuft im Browser, aber nicht in einer abgeschotteten Umgebung. Führ nichts Fremdes aus, dem du nicht traust.
 
