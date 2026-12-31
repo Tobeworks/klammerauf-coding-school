@@ -68,3 +68,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Die Schule soll öffentlich erreichbar sein
 - **Wo:** https://klammerauf.deploy.tobeworks.de
 - **Ergebnis:** live in Chrome geprüft, alle vier Sprachen, Debugger und Sterne funktionieren
+
+### 2026-12-31 09:29 · Inhalt
+
+- **Was:** Link zur Live-Seite oben in die README eingetragen
+- **Warum:** Wer das Repo findet, soll die Schule sofort ausprobieren können
+- **Wo:** `README.md`
+- **Ergebnis:** fertig

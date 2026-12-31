@@ -4,6 +4,8 @@
 
 Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python und PHP in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
 
+**Gleich ausprobieren: [klammerauf.deploy.tobeworks.de](https://klammerauf.deploy.tobeworks.de)**
+
 *A playful, comic-style coding school that runs entirely in your browser. The interface and all exercises are in German.*
 
 ## Warum es das gibt
