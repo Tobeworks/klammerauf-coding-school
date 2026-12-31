@@ -1,4 +1,5 @@
 import type { Answer } from './serve';
+import { locale, t } from '../lib/i18n';
 import type { Lang, Request, Result } from './types';
 import { finish } from './values';
 
@@ -24,7 +25,7 @@ function stop(lang: Lang) {
   runtimes.delete(lang);
 }
 
-/** Startet die Sprache schon beim Öffnen, dann wartet beim ersten Lauf niemand. */
+/** Starts the language as soon as the page opens, so nobody waits on the first run. */
 export function warmUp(lang: Lang): Promise<void> {
   const running = runtimes.get(lang);
   if (running) return running.ready;
@@ -33,13 +34,13 @@ export function warmUp(lang: Lang): Promise<void> {
   const ready = new Promise<void>((resolve, reject) => {
     const fail = (reason: string) => {
       stop(lang);
-      reject(new Error(`Die Sprache konnte nicht starten: ${reason}`));
+      reject(new Error(t(`Die Sprache konnte nicht starten: ${reason}`, `The language could not start: ${reason}`)));
     };
     worker.addEventListener('message', ({ data }: MessageEvent<Answer>) => {
       if ('ready' in data) resolve();
       else if (!('id' in data)) fail(data.failed);
     });
-    worker.addEventListener('error', (event) => fail(event.message || 'Datei nicht gefunden'));
+    worker.addEventListener('error', (event) => fail(event.message || t('Datei nicht gefunden', 'file not found')));
   });
   runtimes.set(lang, { worker, ready });
   return ready;
@@ -65,10 +66,10 @@ export async function run(lang: Lang, request: Request): Promise<Result> {
       end();
       stop(lang);
       void warmUp(lang).catch(() => {});
-      const message = 'Nach 6 Sekunden angehalten. Läuft da eine Schleife endlos? Der Debugger zeigt dir, wo sie sich dreht.';
+      const message = t('Nach 6 Sekunden angehalten. Läuft da eine Schleife endlos? Der Debugger zeigt dir, wo sie sich dreht.', 'Stopped after 6 seconds. Is a loop running forever? The debugger shows you where it spins.');
       resolve(finish({ output: '', steps: [], checks: [], error: { message } }, request));
     }, TIMEOUT);
     worker.addEventListener('message', receive);
-    worker.postMessage({ id, request });
+    worker.postMessage({ id, request, locale });
   });
 }

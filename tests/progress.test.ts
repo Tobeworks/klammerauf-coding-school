@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { bugHunts, exercises, parseExercise } from '../src/lib/exercises';
+import { exercises, exercisesIn, parseExercise } from '../src/lib/exercises';
 
 const load = async (stored: string | null = null) => {
   vi.resetModules();
@@ -10,7 +10,7 @@ const load = async (stored: string | null = null) => {
 beforeEach(() => void vi.useFakeTimers({ now: new Date(2026, 2, 1, 12) }));
 afterEach(() => void vi.useRealTimers());
 
-test('Serie zählt Tage am Stück, auch über den Monatswechsel', async () => {
+test('streak counts days in a row, across months too', async () => {
   const at = async (days: string[]) => (await load(JSON.stringify({ days }))).streak.value;
   expect(await at([])).toBe(0);
   expect(await at(['2026-02-27', '2026-02-28', '2026-03-01'])).toBe(3);
@@ -18,11 +18,11 @@ test('Serie zählt Tage am Stück, auch über den Monatswechsel', async () => {
   expect(await at(['2026-02-26', '2026-02-27'])).toBe(0);
 });
 
-test('kaputter Speicher stört nicht', async () => {
+test('broken storage does no harm', async () => {
   expect((await load('{kaputt')).progress.solved).toEqual({});
 });
 
-test('eine Runde hat drei leichte, ungelöste Aufgaben in drei Sprachen', async () => {
+test('a round has three easy, unsolved exercises in three languages', async () => {
   const solved = Object.fromEntries(exercises.filter((e) => e.level === 1).map((e) => [e.id, '2026-01-01']));
   const { startSession, session, nextExercise } = await load(JSON.stringify({ solved }));
   startSession();
@@ -37,7 +37,7 @@ test('eine Runde hat drei leichte, ungelöste Aufgaben in drei Sprachen', async 
   expect(session.value!.over).toBe(true);
 });
 
-test('ohne Runde kommt die nächste ungelöste Aufgabe der Sprache', async () => {
+test('without a round, the next unsolved exercise of the language follows', async () => {
   const own = exercises.filter((e) => e.lang === 'php');
   const { nextExercise, progress } = await load();
   progress.solved[own[1].id] = '2026-03-01';
@@ -46,7 +46,7 @@ test('ohne Runde kommt die nächste ungelöste Aufgabe der Sprache', async () =>
   expect(nextExercise(own[0])).toBeUndefined();
 });
 
-test('Sterne richten sich nach der Hilfe, das beste Ergebnis bleibt', async () => {
+test('stars depend on help, the best result stays', async () => {
   const { progress, markSolved, solutionHelp, starsOf } = await load();
   const [exercise] = exercises;
   expect(starsOf(exercise.id)).toBe(0);
@@ -61,12 +61,12 @@ test('Sterne richten sich nach der Hilfe, das beste Ergebnis bleibt', async () =
   expect(starsOf(exercise.id)).toBe(3);
 });
 
-test('alter Spielstand ohne Sterne bleibt gültig', async () => {
+test('old progress without stars stays valid', async () => {
   const { starsOf } = await load(JSON.stringify({ solved: { x: '2026-01-01' } }));
   expect(starsOf('x')).toBe(1);
 });
 
-test('Snacks: erst Neues, dann das Älteste, nie zweimal denselben', async () => {
+test('snacks: new first, then the oldest, never the same twice', async () => {
   await load();
   const { snacks, nextSnack, eatSnack } = await import('../src/lib/snacks');
   const own = snacks.filter((s) => s.lang === 'python');
@@ -78,13 +78,14 @@ test('Snacks: erst Neues, dann das Älteste, nie zweimal denselben', async () =>
   expect(nextSnack('python', own[0].id).id).toBe(own[1].id);
 });
 
-test('jede Bug-Jagd hat einen eigenen Käfer', () => {
-  const names = bugHunts.map((e) => e.bug);
-  expect(names).not.toContain('Namenloser Käfer');
-  expect(new Set(names).size).toBe(names.length);
+test('every bug hunt has its own beetle', () => {
+  for (const locale of ['de', 'en'] as const) {
+    const names = exercisesIn(locale).flatMap((e) => e.bug ?? []);
+    expect(new Set(names).size).toBe(names.length);
+  }
 });
 
-test('fehlerhafte Aufgaben sagen, was fehlt', () => {
-  expect(() => parseExercise('/aufgaben/python/leicht.md', '')).toThrow('sprache/1-name.md');
-  expect(() => parseExercise('/aufgaben/python/1-x.md', '---\ntitel: X\n---\nText')).toThrow('## Tests');
+test('broken exercises say what is missing', () => {
+  expect(() => parseExercise('/exercises/de/python/leicht.md', '')).toThrow('language/1-name.md');
+  expect(() => parseExercise('/exercises/de/python/1-x.md', '---\ntitle: X\n---\nText')).toThrow('## Tests');
 });

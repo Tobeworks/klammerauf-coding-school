@@ -1,6 +1,6 @@
 import { Marked } from 'marked';
 
-// Der Text kommt nur aus den eigenen Dateien in aufgaben/, deshalb darf er als HTML auf die Seite
+// The text only comes from our own files in exercises/ and snacks/, so it may go on the page as HTML
 const marked = new Marked({
   renderer: {
     link({ href, tokens }) {

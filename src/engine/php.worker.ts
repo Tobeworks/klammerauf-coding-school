@@ -3,7 +3,7 @@ import { serve } from './serve';
 import type { Request } from './types';
 
 async function start() {
-  // php-wasm merkt sich beim Laden document und window, benutzt sie hier aber nie
+  // php-wasm grabs document and window while loading but never uses them here
   Object.assign(self, { document: {}, window: self });
   const base = new URL('/laufzeit/php/', self.location.origin).href;
   const { PhpBase } = await import(/* @vite-ignore */ `${base}PhpBase.mjs`);
@@ -20,7 +20,7 @@ async function start() {
       await php.run(script);
       return readPhp(output);
     } finally {
-      // Sonst kennt PHP beim nächsten Lauf noch die alten Funktionen
+      // Otherwise PHP still knows the old functions on the next run
       await php.refresh();
     }
   };

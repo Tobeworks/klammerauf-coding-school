@@ -1,17 +1,17 @@
 export type Lang = 'javascript' | 'typescript' | 'python' | 'php' | 'sql';
 
-/** Ein Wert aus einer der Sprachen, so wie der Debugger ihn zeichnet. */
+/** A value from one of the languages, the way the debugger draws it. */
 export type Val =
   | { t: 'text' | 'zahl' | 'wahr' | 'leer' | 'code'; v: string }
   | { t: 'liste' | 'map' | 'objekt'; n?: string; items: [string, Val][]; mehr?: number }
   | { t: 'tabelle'; cols: string[]; rows: Val[][]; mehr?: number };
 
-/** Ein Schnappschuss kurz vor einer Zeile. line 0 steht für den Aufruf von außen oder das Programmende. */
+/** A snapshot right before a line. line 0 stands for the call from outside or the end of the program. */
 export interface Step {
   line: number;
   fn: string;
   vars: [string, Val][];
-  /** So viele Zeichen Ausgabe gab es zu diesem Zeitpunkt */
+  /** How many characters had been printed at this point */
   out: number;
   ret?: Val;
 }
@@ -36,21 +36,21 @@ export interface Problem {
 export interface Request {
   code: string;
   tests: Test[];
-  /** Aufzeichnen statt prüfen */
+  /** Record instead of check */
   trace?: boolean;
-  /** Dieser Ausdruck wird beim Aufzeichnen nach dem Programm ausgewertet */
+  /** When recording, this expression is evaluated after the program */
   call?: string;
-  /** Nur TypeScript: zusätzlicher Code für die Typprüfung */
+  /** TypeScript only: extra code for the type check */
   types?: string;
 }
 
-/** Was eine Laufzeit zurückgibt, `ok` rechnet erst `finish` aus. */
+/** What a runtime returns, `ok` is only worked out by `finish`. */
 export interface RawResult {
   output: string;
   steps: Step[];
   checks: { got?: Val; want?: Val; error?: string }[];
   error?: Problem;
-  /** Nach MAX_STEPS angehalten */
+  /** Stopped after MAX_STEPS */
   stopped?: boolean;
 }
 

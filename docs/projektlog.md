@@ -117,3 +117,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Auf GitHub soll man sofort sehen, wie die Schule aussieht
 - **Wo:** `README.md`, `docs/bilder`
 - **Ergebnis:** fertig, auf GitHub sichtbar nach dem nächsten Push
+
+### 2026-12-31 14:09 · Website
+
+- **Was:** Die Schule gibt es jetzt auf Deutsch und Englisch: Oberfläche, Fehlermeldungen, alle 54 Aufgaben und 25 Wissenssnacks. Standard bleibt Deutsch, umgeschaltet wird oben auf der Startseite oder mit `?lang=en`. Der Fortschritt zählt in beiden Sprachen, angefangener Code wird je Sprache getrennt gespeichert. README, Anleitung für eigene Aufgaben, Screenshots, Code-Kommentare und GitHub-Beschreibung sind auf Englisch.
+- **Warum:** Das öffentliche Repo soll auch für Leute ohne Deutschkenntnisse verständlich sein
+- **Wo:** `src`, `tests`, `exercises` (vorher `aufgaben`), `snacks`, `docs/images` (vorher `docs/bilder`), `README.md`, GitHub-Repo
+- **Ergebnis:** 470 Tests bestanden, in Chrome beide Sprachen und das Umschalten geprüft. Online nach dem nächsten Push.

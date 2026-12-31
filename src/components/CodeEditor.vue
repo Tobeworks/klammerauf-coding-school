@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { cursorCharLeft, cursorCharRight, indentMore, indentWithTab, undo } from '@codemirror/commands';
+import { t } from '../lib/i18n';
 import { javascript } from '@codemirror/lang-javascript';
 import { php } from '@codemirror/lang-php';
 import { python } from '@codemirror/lang-python';
@@ -16,7 +17,7 @@ import type { Lang } from '../engine/types';
 const { lang, label, activeLine, errorLines } = defineProps<{
   lang: Lang;
   label: string;
-  /** Hier steht der Debugger gerade */
+  /** Where the debugger is right now */
   activeLine?: number;
   errorLines: number[];
 }>();
@@ -34,7 +35,7 @@ const LANGUAGES: Record<Lang, () => Extension> = {
   sql: () => sql({ dialect: SQLite, upperCaseKeywords: true }),
 };
 
-/** Was auf der Handytastatur tief vergraben ist, das Häufigste zuerst */
+/** What phone keyboards bury deep down, most frequent first */
 const SYMBOLS: Record<Lang, string> = {
   javascript: '(){}[]=>;\'"`.,!&|<+-*/%:?$_',
   typescript: '(){}[]:;=>\'"`.,!&|<+-*/%?$_',
@@ -43,14 +44,14 @@ const SYMBOLS: Record<Lang, string> = {
   sql: "(),*'=<>;._-+/|",
 };
 const TOOLS = [
-  { label: 'Einrücken', icon: IndentIncrease, run: indentMore },
-  { label: 'Rückgängig', icon: Undo2, run: undo },
-  { label: 'Cursor nach links', icon: ArrowLeft, run: cursorCharLeft },
-  { label: 'Cursor nach rechts', icon: ArrowRight, run: cursorCharRight },
+  { label: t('Einrücken', 'Indent'), icon: IndentIncrease, run: indentMore },
+  { label: t('Rückgängig', 'Undo'), icon: Undo2, run: undo },
+  { label: t('Cursor nach links', 'Cursor left'), icon: ArrowLeft, run: cursorCharLeft },
+  { label: t('Cursor nach rechts', 'Cursor right'), icon: ArrowRight, run: cursorCharRight },
 ];
 const focused = ref(false);
 
-/** Wie getippt: Klammern und Anführungszeichen schließen sich auch hier von selbst */
+/** As if typed: brackets and quotes close themselves here too */
 function type(text: string) {
   if (!view) return;
   const editor = view;
@@ -124,7 +125,7 @@ onMounted(() => {
       }),
       basicSetup,
       keymap.of([indentWithTab]),
-      // Seitlich scrollen ist auf dem Handy mühsam, dort brechen lange Zeilen um
+      // Scrolling sideways is tedious on a phone, so long lines wrap there
       matchMedia('(width < 64rem)').matches ? EditorView.lineWrapping : [],
       LANGUAGES[lang](),
       theme,
@@ -150,8 +151,8 @@ watch(() => [activeLine, errorLines], showMarks);
 <template>
   <div class="flex min-h-0 flex-col">
     <div ref="box" class="min-h-0 flex-1" />
-    <!-- mousedown.prevent: Der Editor behält den Fokus, die Tastatur bleibt offen -->
-    <div v-if="focused" role="group" aria-label="Sonderzeichen" class="hidden shrink-0 gap-1 overflow-x-auto border-t-[0.1875rem] border-primary bg-lang-light p-1 pointer-coarse:flex" @mousedown.prevent>
+    <!-- mousedown.prevent: the editor keeps the focus and the keyboard stays open -->
+    <div v-if="focused" role="group" :aria-label="t('Sonderzeichen', 'Symbols')" class="hidden shrink-0 gap-1 overflow-x-auto border-t-[0.1875rem] border-primary bg-lang-light p-1 pointer-coarse:flex" @mousedown.prevent>
       <button v-for="tool in TOOLS" :key="tool.label" type="button" tabindex="-1" :aria-label="tool.label" class="grid h-10 min-w-10 place-items-center rounded-lg bg-surface active:bg-accent" @click="view && tool.run(view)">
         <component :is="tool.icon" class="size-5" />
       </button>

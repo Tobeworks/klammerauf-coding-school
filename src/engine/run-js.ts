@@ -1,4 +1,5 @@
 import { instrumentJs, parseJs } from './instrument-js';
+import { t } from '../lib/i18n';
 import { MAX_STEPS, type RawResult, type Request, type Step, type Val } from './types';
 import { show } from './values';
 
@@ -11,7 +12,7 @@ export function toVal(x: unknown, depth = 0): Val {
     case 'number': return { t: 'zahl', v: String(x) };
     case 'bigint': return { t: 'zahl', v: `${x}n` };
     case 'boolean': return { t: 'wahr', v: String(x) };
-    case 'function': return { t: 'code', v: `ƒ ${x.name || '(anonym)'}` };
+    case 'function': return { t: 'code', v: `ƒ ${x.name || t('(anonym)', '(anonymous)')}` };
     case 'symbol': return { t: 'code', v: String(x) };
   }
   if (x instanceof Error) return { t: 'code', v: `${x.name}: ${x.message}` };
@@ -36,9 +37,9 @@ export function toVal(x: unknown, depth = 0): Val {
 class Stop extends Error {}
 
 const AsyncFunction = (async () => {}).constructor as FunctionConstructor;
-const describe = (e: unknown) => (e instanceof Error ? `${e.name}: ${e.message}` : `Geworfen: ${show(toVal(e))}`);
+const describe = (e: unknown) => (e instanceof Error ? `${e.name}: ${e.message}` : `${t('Geworfen', 'Thrown')}: ${show(toVal(e))}`);
 
-/** Zeile aus dem Stacktrace. `new Function` setzt zwei Zeilen davor. Safari nennt keine Zeilen. */
+/** Line from the stack trace. `new Function` puts two lines in front. Safari names no lines. */
 function errorLine(e: unknown, lines: number) {
   const match = e instanceof Error && e.stack?.match(/(?:<anonymous>|Function):(\d+):\d+/);
   const line = match ? Number(match[1]) - 2 : 0;
@@ -70,7 +71,7 @@ export async function runJs(request: Request): Promise<RawResult> {
         const value = get();
         if (typeof value !== 'function' && !(name === 'this' && value === undefined)) vars.push([name, toVal(value)]);
       } catch {
-        // Variable ist hier noch nicht angelegt
+        // The variable does not exist here yet
       }
     }
     result.steps.push({ line, fn, vars, out: result.output.length, ...extra });

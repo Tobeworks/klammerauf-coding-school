@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* static: Der Editor liest die Farben aus JavaScript, Tailwind könnte sie sonst weglassen */
+/* static: the editor reads the colors from JavaScript, Tailwind might drop them otherwise */
 @theme static {
   --color-*: initial;
   --color-primary: #1f2347;
@@ -54,7 +54,7 @@
   }
 }
 
-/* Farbe der aktuellen Sprache, gesetzt über data-lang */
+/* Color of the current language, set through data-lang */
 @theme inline {
   --color-lang: var(--lang);
   --color-lang-light: var(--lang-light);
@@ -77,7 +77,7 @@
     line-height: 1.5;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
-    /* Wer im Editor nach oben wischt, will nicht die Seite neu laden */
+    /* Swiping up in the editor shouldn't reload the page */
     overscroll-behavior: none;
   }
 
@@ -104,7 +104,7 @@
   }
   :disabled { cursor: not-allowed; }
 
-  /* Papierkorb aus dem HoldButton (Vorlage: ui.tobeworks.de) */
+  /* Bin of the HoldButton (based on ui.tobeworks.de) */
   @keyframes bin-lid {
     25%, 65% { transform: translateY(-2px) rotate(-38deg); }
   }
@@ -127,16 +127,16 @@
 }
 
 /*
-  @utility Übersicht
-  ------------------
-  panel        — Comic-Kasten: weiße Fläche mit Tuschelinie
-  ink          — nur die Tuschelinie
-  headline     — Überschrift in der Comicschrift
-  comic-title  — großer Titel mit Kontur
-  bubble       — Sprechblase, Spitze unten links
-  btn          — Knopf, dazu btn-accent oder btn-plain
-  code         — Code im Fließtext und in Listen
-  prose-comic  — Text aus Markdown (Aufgabe, Tipps, Spickzettel)
+  @utility overview
+  -----------------
+  panel        — comic box: white surface with an ink outline
+  ink          — just the ink outline
+  headline     — heading in the comic font
+  comic-title  — large title with an outline
+  bubble       — speech bubble, tip at the bottom left
+  btn          — button, plus btn-accent or btn-plain
+  code         — code in running text and lists
+  prose-comic  — text from Markdown (task, hints, cheat sheet)
 */
 @utility ink {
   border: 0.1875rem solid var(--color-primary);

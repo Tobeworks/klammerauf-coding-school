@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Bug, Cookie } from '@lucide/vue';
+import { t } from '../lib/i18n';
 import { computed, ref } from 'vue';
 import type { Lang } from '../engine/types';
 import { exercises, type Exercise } from '../lib/exercises';
@@ -15,9 +16,9 @@ const { lang } = defineProps<{ lang: Lang }>();
 const own = exercises.filter((exercise) => exercise.lang === lang);
 const towers = [...new Set(own.map((exercise) => exercise.tower))];
 const isDone = (exercise: Exercise) => !!progress.solved[exercise.id];
-// Es geht dort weiter, wo noch etwas offen ist
+// Continue where something is still open
 const tower = ref(own.find((exercise) => !isDone(exercise))?.tower ?? towers[0]);
-// Das höchste Level steht oben
+// The highest level is on top
 const floors = computed(() => {
   const here = own.filter((exercise) => exercise.tower === tower.value);
   return [...new Set(here.map((exercise) => exercise.level))].sort((a, b) => b - a).map((level) => ({ level, exercises: here.filter((e) => e.level === level) }));
@@ -50,7 +51,7 @@ const done = computed(() => own.every(isDone));
               <StarRow v-if="progress.solved[exercise.id]" :stars="starsOf(exercise.id)" class="[&_svg]:size-4" />
             </span>
             <Bug v-if="exercise.bug" class="size-5 shrink-0 fill-bug" aria-hidden="true" />
-            <span class="sr-only">{{ exercise.bug ? ', Bug-Jagd' : '' }}{{ progress.solved[exercise.id] ? ', gelöst' : '' }}</span>
+            <span class="sr-only">{{ exercise.bug ? t(', Bug-Jagd', ', bug hunt') : '' }}{{ progress.solved[exercise.id] ? t(', gelöst', ', solved') : '' }}</span>
           </a>
         </li>
       </ul>
@@ -58,7 +59,7 @@ const done = computed(() => own.every(isDone));
 
     <div class="w-full rounded-[0.875rem] bg-primary p-2.5 text-primary-fg">
       <p class="headline text-center text-xl">{{ languages[lang].name }}</p>
-      <div v-if="towers.length > 1" role="group" :aria-label="`Türme in ${languages[lang].name}`" class="mt-2 grid auto-cols-fr grid-flow-col gap-2">
+      <div v-if="towers.length > 1" role="group" :aria-label="t('Türme in', 'Towers in') + ' ' + languages[lang].name" class="mt-2 grid auto-cols-fr grid-flow-col gap-2">
         <button
           v-for="number in towers"
           :key="number"
@@ -67,12 +68,12 @@ const done = computed(() => own.every(isDone));
           :class="['min-h-11 rounded-xl border-[0.1875rem] font-bold focus-visible:outline-primary-fg', tower === number ? 'border-lang bg-lang text-primary' : 'border-primary-fg text-primary-fg']"
           @click="tower = number"
         >
-          Turm {{ number }}<span class="sr-only">, {{ own.filter((e) => e.tower === number && isDone(e)).length }} von {{ own.filter((e) => e.tower === number).length }} gelöst</span>
+          {{ t('Turm', 'Tower') }} {{ number }}<span class="sr-only">, {{ own.filter((e) => e.tower === number && isDone(e)).length }} {{ t('von', 'of') }} {{ own.filter((e) => e.tower === number).length }} {{ t('gelöst', 'solved') }}</span>
         </button>
       </div>
       <div class="mt-2 grid grid-cols-2 gap-2 text-primary">
         <a :href="snackLink(nextSnack(lang).id)" class="btn btn-plain px-2"><Cookie class="size-5 fill-lang" aria-hidden="true" /> Snack</a>
-        <a :href="playgroundLink(lang)" class="btn btn-plain px-2">Spielwiese</a>
+        <a :href="playgroundLink(lang)" class="btn btn-plain px-2">{{ t('Spielwiese', 'Playground') }}</a>
       </div>
     </div>
   </section>

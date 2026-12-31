@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Nach der Vorlage HoldButton von ui.tobeworks.de: Halten füllt den Knopf, erst voll löst er aus.
-// Wer nicht halten kann, drückt kurz und bestätigt mit einem zweiten Druck.
+// Based on HoldButton from ui.tobeworks.de: holding fills the button, it only fires once full.
+// Anyone who cannot hold presses briefly and confirms with a second press.
 import { onBeforeUnmount, ref } from 'vue';
 
 const { label, againLabel, doneLabel } = defineProps<{ label: string; againLabel: string; doneLabel: string }>();
@@ -40,7 +40,7 @@ function release() {
 function click() {
   if (filled || state.value === 'done') return;
   if (state.value === 'again') {
-    // Ein Doppelklick zählt nicht als Bestätigung
+    // A double click does not count as confirmation
     if (performance.now() - armed > 500) confirm();
     return;
   }

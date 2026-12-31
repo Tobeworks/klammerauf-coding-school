@@ -1,13 +1,13 @@
-import './process-shim'; // muss vor php-parser stehen
+import './process-shim'; // must come before php-parser
 import PhpParser from 'php-parser';
 import { Inserts } from './inserts';
 
-// Baut in PHP Aufrufe von __s (Schritt) und __r (Rückgabe) ein. Die Variablen liefert get_defined_vars().
+// Adds calls of __s (step) and __r (return) to PHP. get_defined_vars() supplies the variables.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Node = any;
 
-// Die mitgelieferten Typen kennen die Klasse nicht als Default-Export
+// The bundled types don't know the class as a default export
 const Engine = PhpParser as unknown as new (options: object) => { parseCode(code: string, file: string): Node };
 const parser = new Engine({ parser: { extractDoc: false }, ast: { withPositions: true } });
 const DECLARATIONS = new Set(['function', 'class', 'interface', 'trait', 'enum', 'declare', 'namespace', 'usegroup', 'inline', 'nop']);
@@ -56,7 +56,7 @@ export function instrumentPhp(code: string) {
   function branch(node: Node, fn: string) {
     visit(node.test, fn);
     body(node.body, fn);
-    // elseif lässt sich nicht einklammern, deshalb ohne eigenen Schritt
+    // elseif cannot be wrapped, so it gets no step of its own
     if (node.alternate?.kind === 'if') branch(node.alternate, fn);
     else if (node.alternate) body(node.alternate, fn);
   }
@@ -102,7 +102,7 @@ export function instrumentPhp(code: string) {
         break;
       case 'return':
         if (node.expr) {
-          // Ab dem Wort return bis zum Semikolon, dann stören Klammern im Ausdruck nicht
+          // From the word return to the semicolon, so brackets in the expression do no harm
           const semicolon = code[end(node) - 1] === ';' ? 1 : 0;
           inserts.add(start(node) + 'return'.length, ` __r(${args(node, fn)},(`);
           visit(node.expr, fn);

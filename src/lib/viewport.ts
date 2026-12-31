@@ -1,8 +1,8 @@
-/** iOS legt die Tastatur über die Seite, statt sie zu verkleinern. Deshalb misst die Werkstatt selbst, was zu sehen ist. */
+/** iOS puts the keyboard on top of the page instead of shrinking it. So the workshop measures the visible area itself. */
 const view = window.visualViewport;
 
 function measure() {
-  // Beim Hineinzoomen soll das Layout stehen bleiben
+  // The layout should stay put when zooming in
   if (!view || view.scale > 1.01) return;
   const { style } = document.documentElement;
   style.setProperty('--sicht', `${view.height}px`);

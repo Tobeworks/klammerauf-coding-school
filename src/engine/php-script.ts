@@ -1,4 +1,5 @@
 import harness from './harness.php?raw';
+import { t } from '../lib/i18n';
 import { instrumentPhp } from './instrument-php';
 import { MAX_STEPS, type RawResult, type Request } from './types';
 
@@ -10,7 +11,7 @@ function base64(text: string) {
   return btoa(binary);
 }
 
-/** Der Code läuft in eval(), dort ohne das öffnende <?php, damit declare(strict_types=1) die erste Anweisung bleibt. */
+/** The code runs in eval(), without the opening <?php, so that declare(strict_types=1) stays the first statement. */
 const withoutTag = (code: string) => (/^\s*<\?php/.test(code) ? code.replace('<?php', '     ') : `?>${code}`);
 
 export function buildPhp(request: Request): string | RawResult {
@@ -24,15 +25,15 @@ export function buildPhp(request: Request): string | RawResult {
     }
   }
   const payload = base64(JSON.stringify({ ...request, code: withoutTag(code) }));
-  return harness.replace('__MAX_STEPS', String(MAX_STEPS)).replace("'__REQUEST'", () => `'${payload}'`);
+  return harness.replace('__MAX_STEPS', String(MAX_STEPS)).replace('__T_WARNING', t('Warnung', 'Warning')).replace('__T_ON_LINE', t('Zeile', 'line')).replace("'__REQUEST'", () => `'${payload}'`);
 }
 
 export function readPhp(output: string): RawResult {
   const at = output.lastIndexOf(MARKER);
   if (at >= 0) return JSON.parse(output.slice(at + MARKER.length));
-  // Kein Ergebnis: exit() oder ein Fehler, den PHP nicht abfangen lässt
+  // No result: exit() or an error that PHP doesn't let us catch
   const fatal = output.match(/(?:Fatal|Parse) error:\s*(.+?) in .* on line (\d+)/s);
   return fatal
     ? { output: output.slice(0, fatal.index).trim(), steps: [], checks: [], error: { message: `Fatal error: ${fatal[1]}`, line: Number(fatal[2]) } }
-    : { output, steps: [], checks: [], error: { message: 'Das Programm hat sich mit exit oder die selbst beendet.' } };
+    : { output, steps: [], checks: [], error: { message: t('Das Programm hat sich mit exit oder die selbst beendet.', 'The program ended itself with exit or die.') } };
 }

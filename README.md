@@ -1,171 +1,172 @@
 # Klammer auf!
 
-![Die Figuren der Schule: JavaScript, TypeScript mit Schutzhelm, die Schlange Python, der Elefant PHP, das Datenbankfass SQL und ein Käfer](docs/figuren.svg)
+![The characters of the school: JavaScript, TypeScript with a hard hat, Python the snake, PHP the elephant, SQL the database barrel and a beetle](docs/characters.svg)
 
-Eine Programmierschule für zwischendurch. Du übst JavaScript, TypeScript, Python, PHP und SQL in Häppchen von zehn Minuten, direkt im Browser und mit einem Debugger, der auch zurückspulen kann.
+A coding school for in between. Practice JavaScript, TypeScript, Python, PHP and SQL in ten-minute bites, right in your browser, with a debugger that can also rewind. “Klammer auf!” is German for “open bracket!”
 
-**Gleich ausprobieren: [klammerauf.deploy.tobeworks.de](https://klammerauf.deploy.tobeworks.de)**
+**Try it now: [in English](https://klammerauf.deploy.tobeworks.de/?lang=en) or [auf Deutsch](https://klammerauf.deploy.tobeworks.de/?lang=de)**
 
-*A playful, comic-style coding school that runs entirely in your browser. The interface and all exercises are in German.*
+## What it looks like
 
-## So sieht es aus
+![Home page with three towers for JavaScript, TypeScript and Python, plus the daily streak and collected stars](docs/images/start.webp)
 
-![Startseite mit drei Türmen für JavaScript, TypeScript und Python, dazu Tagesserie und gesammelte Sterne](docs/bilder/start.webp)
+You write your solution on the right. Below it, the debugger shows what is inside the variables at every step:
 
-Rechts schreibst du deine Lösung, darunter zeigt der Debugger bei jedem Schritt, was in den Variablen steckt:
+![The exercise “Double socks”: the task on the left, the code with a highlighted line on the right, and the debugger with the variables below](docs/images/workshop.webp)
 
-![Aufgabe „Doppelte Socken“: links die Aufgabe, rechts der Code mit markierter Zeile, darunter der Debugger mit den Variablen](docs/bilder/werkstatt.webp)
+And on your phone, for the lunch break:
 
-Und so am Handy, für die Mittagspause:
-
-| Turm aussuchen | Lösung schreiben | Sehen, was nicht stimmt |
+| Pick a tower | Write your solution | See what's wrong |
 |---|---|---|
-| ![Python-Turm am Handy mit Sternen und Käfern](docs/bilder/handy-turm.webp) | ![Code am Handy, darunter die Leiste mit Klammern und Pfeilen](docs/bilder/handy-code.webp) | ![Ergebnis am Handy mit dem Hinweis „Alles da, nur die Reihenfolge stimmt nicht.“](docs/bilder/handy-ergebnis.webp) |
+| ![The Python tower on a phone, with stars and beetles](docs/images/phone-tower.webp) | ![Code on a phone, with a row of brackets and arrows below](docs/images/phone-code.webp) | ![The result on a phone with the hint “Everything is there, only the order is wrong.”](docs/images/phone-result.webp) |
 
-## Warum es das gibt
+## Why it exists
 
-Wer viel mit KI programmiert, tippt immer weniger selbst. Irgendwann muss man bei einer einfachen Schleife kurz überlegen. „Klammer auf!“ ist das Gegenmittel: hinsetzen, eine Aufgabe lösen, fertig. Hier hilft dir keine KI, sondern Tipps, ein Spickzettel und der Debugger.
+If you code a lot with AI, you type less and less yourself. At some point you have to stop and think about a simple loop. “Klammer auf!” is the antidote: sit down, solve an exercise, done. There is no AI to help you here, just hints, a cheat sheet and the debugger.
 
-Die Schule richtet sich an Leute, die schon einmal programmiert haben und wieder reinkommen wollen. Ein kompletter Anfängerkurs ist sie nicht.
+The school is for people who have programmed before and want to get back into it. It is not a complete beginner's course.
 
-## Was drin ist
+## What's inside
 
-- **54 Aufgaben in fünf Sprachen und drei Leveln.** Jede Sprache hat ihre Türme, darin sind die Level übereinandergestapelt. Gesperrt ist nichts.
-- **Bug-Jagden.** 14 Aufgaben bestehen aus kaputtem Code mit echten Klassikern, etwa der klebrigen Referenz in PHP oder dem veränderlichen Vorgabewert in Python. Jeder gefundene Fehler landet als Käfer in deiner Sammlung.
-- **Debugger mit Rückwärtsgang.** Er zeigt jeden Schritt mit allen Variablen und hält Endlosschleifen an.
-- **Sterne.** Drei gibt es ohne Hilfe, zwei mit Tipps, einen mit der Lösung. Das beste Ergebnis bleibt stehen.
-- **Wissenssnacks.** 25 kurze Codeschnipsel mit überraschendem Ergebnis: raten, laufen lassen, Auflösung lesen. Danach heißt es „Jetzt du“: Du änderst den Code selbst, bis die Ausgabe stimmt, und siehst Zeile für Zeile, was noch abweicht.
-- **Auch am Handy.** Aufgabe, Code und Ergebnis liegen auf eigenen Reitern, „Los!“ ist immer in Reichweite, und über der Tastatur gibt es eine Leiste mit Klammern und Sonderzeichen.
-- **10-Minuten-Runde.** Drei gemischte Aufgaben mit Uhr. Ungelöstes und Leichtes kommt zuerst.
-- **Spielwiese.** Ein leerer Spielplatz je Sprache, ganz ohne Aufgabe.
-- **Hilfe.** Gestufte Tipps, ein Spickzettel zu jeder Aufgabe, Links zur passenden Stelle im Handbuch und deutsche Erklärungen zu häufigen Fehlermeldungen.
-- **Klare Rückmeldung.** Stimmt ein Ergebnis nicht, siehst du, was erwartet war, was herauskam und woran es liegt, etwa „Alles da, nur die Reihenfolge stimmt nicht.“
-- **Tagesserie.** Die Flamme zählt, wie viele Tage am Stück du geübt hast.
+- **54 exercises in five programming languages and three levels.** Every language has its towers, with the levels stacked on top of each other. Nothing is locked.
+- **English and German.** Switch at the top of the home page. The code in the exercises is translated too, and your progress counts in both. German is the default.
+- **Bug hunts.** 14 exercises are broken code with real classics, such as the sticky reference in PHP or the mutable default value in Python. Every bug you find ends up as a beetle in your collection.
+- **A debugger with reverse gear.** It shows every step with all variables and stops endless loops.
+- **Stars.** Three without help, two with hints, one with the solution. Your best result is kept.
+- **Knowledge snacks.** 25 short snippets with a surprising result: guess, run, read the answer. Then it's your turn: change the code until the output is right, and see line by line what still differs.
+- **Works on your phone.** Task, code and result have their own tabs, “Go!” is always within reach, and a row of brackets and symbols sits above the keyboard.
+- **10-minute round.** Three mixed exercises against the clock. Unsolved and easy ones come first.
+- **Playground.** An empty space for each language, with no task at all.
+- **Help.** Hints in stages, a cheat sheet for every exercise, links to the right place in the manual and plain explanations of common error messages.
+- **Clear feedback.** If a result is wrong, you see what was expected, what came out and often why, such as “Everything is there, only the order is wrong.”
+- **Daily streak.** The flame counts how many days in a row you have practiced.
 
-## Loslegen
+## Getting started
 
-Du brauchst [Node.js](https://nodejs.org) ab 22.12 und [pnpm](https://pnpm.io). Python und PHP musst du nicht installieren.
+You need [Node.js](https://nodejs.org) 22.12 or later and [pnpm](https://pnpm.io). You don't have to install Python or PHP.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Danach öffnet sich die Schule im Browser. Nimm einen aktuellen Browser.
+The school then opens in your browser. Use an up-to-date one.
 
-| Befehl | Was er macht |
+| Command | What it does |
 |---|---|
-| `pnpm dev` | startet die Schule und öffnet sie |
-| `pnpm test` | prüft Aufgaben, Snacks, Debugger und Fortschritt |
-| `pnpm check` | prüft die Typen |
-| `pnpm build` | baut eine statische Seite nach `dist` |
-| `pnpm preview` | zeigt die gebaute Seite an |
+| `pnpm dev` | starts the school and opens it |
+| `pnpm test` | checks exercises, snacks, debugger and progress |
+| `pnpm check` | checks the types |
+| `pnpm build` | builds a static site into `dist` |
+| `pnpm preview` | shows the built site |
 
-Nach dem Installieren brauchst du kein Internet mehr, nur die Handbuch-Links führen nach draußen. Vor `pnpm test` muss einmal `pnpm dev` oder `pnpm runtimes` gelaufen sein, damit die Sprachen bereitliegen.
+Once installed, you don't need the internet anymore, only the links to the manuals lead outside. Run `pnpm dev` or `pnpm runtimes` once before `pnpm test`, so that the languages are in place.
 
-Die gebaute Seite ist auf die oberste Ebene einer Domain ausgelegt, nicht auf einen Unterordner.
+The built site expects to live at the root of a domain, not in a subfolder.
 
-## So bedienst du den Debugger
+## Using the debugger
 
-1. Drück „Debuggen“, oder bei einem gescheiterten Test auf „Ansehen“.
-2. Geh mit den Pfeiltasten oder den Knöpfen vor und zurück, oder zieh am Regler.
-3. Was sich gerade geändert hat, blinkt gelb. Listen siehst du als Fächer mit Index.
-4. Ein Klick auf eine Zeilennummer springt zum nächsten Schritt in dieser Zeile.
+1. Press “Debug”, or “Take a look” next to a failed test.
+2. Step forwards and backwards with the arrow keys or the buttons, or drag the slider.
+3. Whatever just changed flashes yellow. Lists are shown as compartments with an index.
+4. Click a line number to jump to the next step in that line.
 
-`Strg + Enter` oder `⌘ + Enter` führt den Code aus. Im Editor rückt `Tab` ein. Mit `Esc` und danach `Tab` kommst du per Tastatur wieder heraus.
+`Ctrl + Enter` or `⌘ + Enter` runs the code. `Tab` indents in the editor. Press `Esc` and then `Tab` to leave it by keyboard.
 
-## Eigene Aufgaben
+## Adding exercises
 
-Eine Aufgabe ist eine Markdown-Datei. Leg sie in den Ordner der Sprache, und sie steht im Turm:
+An exercise is a Markdown file, once per interface language and with the same file name:
 
 ```text
-aufgaben/
-  python/
-    2-mein-raetsel.md    ← Level 2
+exercises/
+  de/python/2-my-puzzle.md
+  en/python/2-my-puzzle.md    ← level 2
 ```
 
-Die Ziffer am Anfang ist das Level. Mit einer 4 wächst der Turm um ein Stockwerk, mit `turm: 2` im Kopf der Datei steht die Aufgabe im zweiten Turm der Sprache. Der genaue Aufbau steht in [aufgaben/README.md](aufgaben/README.md), am einfachsten kopierst du eine vorhandene Datei.
+The digit at the start is the level. A 4 adds another floor to the tower, and `tower: 2` in the header puts the exercise into the second tower of that language. The exact format is described in [exercises/README.md](exercises/README.md). The easiest way is to copy an existing file.
 
-`pnpm test` prüft jede Aufgabe automatisch: Die Musterlösung muss alle Tests bestehen, der Startcode darf es noch nicht.
+`pnpm test` checks every exercise automatically: the solution has to pass all tests, the start code must not, and both languages need the same exercises.
 
-## Eigene Wissenssnacks
+## Adding knowledge snacks
 
-Die Snacks einer Sprache stehen zusammen in einer Datei, zum Beispiel `snacks/python.md`. Ein neuer ist ein weiterer Abschnitt:
+The snacks of a programming language share one file per interface language, for example `snacks/en/python.md`. A new one is another section:
 
 ````markdown
-## Vergleiche am Stück
-Zwei Vergleiche in einem Atemzug. Geht das?
+## Comparisons in a row {#vergleiche-am-stueck}
+Two comparisons in one breath. Does that work?
 ```python
 x = 5
 print(1 < x < 10)
 ```
-```ausgabe
+```output
 True
 ```
-Python liest das wie in der Mathematik.
+Python reads this like in math.
 
-### Jetzt du
-Angenehm ist es zwischen 18 und 24 Grad. Prüf beides in einem Vergleich.
+### Your turn
+Between 18 and 24 degrees it's pleasant. Check both in one comparison.
 ```python
-grad = 25
-print(grad > 18)
+degrees = 25
+print(degrees > 18)
 ```
-```ausgabe
+```output
 False
 ```
-```loesung
-grad = 25
-print(18 < grad < 24)
+```solution
+degrees = 25
+print(18 < degrees < 24)
 ```
 ````
 
-Auf die Überschrift folgen Frage, Code, erwartete Ausgabe und Auflösung. Unter „Jetzt du“ stehen Aufgabe, Startcode, Zielausgabe und Lösung. `pnpm test` prüft beide Ausgaben, und dass der Startcode das Ziel noch nicht trifft.
+The heading is followed by the question, code, expected output and answer. “Your turn” holds the task, start code, target output and solution. The id in curly brackets links the two translations, so use the same one in both files. `pnpm test` checks both outputs, and that the start code doesn't hit the target yet.
 
-## Wie es funktioniert
+## How it works
 
-Es gibt keinen Server. Jede Sprache läuft in einem eigenen Web Worker, damit eine Endlosschleife nie die Seite einfriert.
+There is no server. Every language runs in its own web worker, so an endless loop never freezes the page.
 
-| Sprache | Läuft mit | Wie der Debugger mitschreibt |
+| Language | Runs on | How the debugger records |
 |---|---|---|
-| JavaScript | dem Browser selbst | [acorn](https://github.com/acornjs/acorn) liest den Code, vor jede Anweisung kommt ein Aufruf |
-| TypeScript | wie JavaScript, die Typen prüft der [TypeScript](https://www.typescriptlang.org)-Compiler | [ts-blank-space](https://github.com/bloomberg/ts-blank-space) ersetzt Typen durch Leerzeichen, danach wie JavaScript |
+| JavaScript | the browser itself | [acorn](https://github.com/acornjs/acorn) reads the code, a call goes in front of every statement |
+| TypeScript | like JavaScript, types are checked by the [TypeScript](https://www.typescriptlang.org) compiler | [ts-blank-space](https://github.com/bloomberg/ts-blank-space) replaces types with spaces, then like JavaScript |
 | Python 3.14 | [Pyodide](https://pyodide.org) | `sys.settrace` |
-| SQL | [SQLite](https://www.sqlite.org) über [sql.js](https://github.com/sql-js/sql.js) | vor jeder Anweisung werden alle Tabellen gelesen |
-| PHP 8.4 | [php-wasm](https://github.com/seanmorris/php-wasm) | [php-parser](https://github.com/glayzzle/php-parser) liest den Code, vor jede Anweisung kommt ein Aufruf |
+| SQL | [SQLite](https://www.sqlite.org) through [sql.js](https://github.com/sql-js/sql.js) | all tables are read before every statement |
+| PHP 8.4 | [php-wasm](https://github.com/seanmorris/php-wasm) | [php-parser](https://github.com/glayzzle/php-parser) reads the code, a call goes in front of every statement |
 
-Der Debugger hält das Programm nicht wirklich an. Er zeichnet einen kompletten Lauf auf und spielt ihn ab, deshalb kann er zurückspulen.
+The debugger doesn't really pause the program. It records a complete run and plays it back, which is why it can rewind.
 
 ```text
-aufgaben/      Aufgaben als Markdown
-snacks/        Wissenssnacks als Markdown
-src/engine/    Code ausführen, aufzeichnen und vergleichen
-src/lib/       Aufgaben einlesen, Fortschritt, Runde, Adressen
-src/components/  Oberfläche
-src/art/       Figuren als SVG
-scripts/       legt Python, PHP und die TypeScript-Typen nach public/laufzeit
-tests/         Selbsttest
+exercises/       exercises as Markdown, in de/ and en/
+snacks/          knowledge snacks as Markdown, in de/ and en/
+src/engine/      run, record and compare code
+src/lib/         read exercises, progress, rounds, addresses, translations
+src/components/  user interface
+src/art/         characters as SVG
+scripts/         copies Python, PHP and the TypeScript types to public/laufzeit
+tests/           self-test
 ```
 
-Die Oberfläche ist mit [Vue](https://vuejs.org), [Vite](https://vite.dev), [Tailwind CSS](https://tailwindcss.com) und [CodeMirror](https://codemirror.net) gebaut.
+Text in the interface is written in both languages right where it is used: `t('Türme', 'Towers')`.
 
-## Grenzen
+The interface is built with [Vue](https://vuejs.org), [Vite](https://vite.dev), [Tailwind CSS](https://tailwindcss.com) and [CodeMirror](https://codemirror.net).
 
-- Der Debugger zeichnet höchstens 2.000 Schritte auf. Ein normaler Lauf endet nach sechs Sekunden.
-- Eingaben mit `input()` und zusätzliche Pakete gibt es nicht. In PHP fehlt außerdem `mbstring`.
-- In SQL prüfen die Tests das Ergebnis einer Abfrage, zum Beispiel auf eine View.
-- TypeScript akzeptiert nur Syntax, die sich einfach entfernen lässt, also zum Beispiel kein `enum`.
-- Dein Code läuft im Browser, aber nicht in einer abgeschotteten Umgebung. Führ nichts Fremdes aus, dem du nicht traust.
+## Limits
 
-## Deine Daten
+- The debugger records 2,000 steps at most. A normal run ends after six seconds.
+- There is no input with `input()` and no extra packages. PHP also lacks `mbstring`.
+- In SQL, the tests check the result of a query, for example on a view.
+- TypeScript only accepts syntax that can simply be removed, so no `enum`, for example.
+- Your code runs in the browser, but not in an isolated environment. Don't run anything from strangers that you don't trust.
 
-Fortschritt, Sterne und Code liegen nur im Speicher deines Browsers. Es gibt kein Konto, kein Tracking und keine Übertragung. Löschst du die Browserdaten, ist auch dein Fortschritt weg.
+## Your data
 
-## Mitmachen
+Progress, stars and code are only stored in your browser. There is no account, no tracking and no upload. If you delete your browser data, your progress is gone too.
 
-Neue Aufgaben und Snacks sind willkommen. Gut sind sie, wenn sie in ein paar Minuten lösbar sind, eine kleine Geschichte erzählen und etwas zeigen, das im Alltag wirklich vorkommt. Bitte lass vorher `pnpm test` laufen.
+## Contributing
 
-## Lizenz
+New exercises and snacks are welcome. Good ones can be solved in a few minutes, tell a little story and show something that really comes up in everyday work. Please run `pnpm test` first. The project log in `docs/projektlog.md` is kept in German.
 
-[MIT](LICENSE), © 2026 Tobias Lorsbach. Du darfst den Code nutzen, ändern und weitergeben, solange der Lizenztext dabei bleibt.
+## License
 
-Die verwendeten Pakete haben eigene Lizenzen, darunter Pyodide (MPL-2.0) und php-wasm (Apache-2.0 oder GPL-2.0). Die Schriften Lilita One und Recursive stehen unter der SIL Open Font License.
+[MIT](LICENSE), © 2026 Tobias Lorsbach. You may use, change and share the code as long as the license text stays with it.
+
+The packages used have their own licenses, including Pyodide (MPL-2.0) and php-wasm (Apache-2.0 or GPL-2.0). The fonts Lilita One and Recursive are licensed under the SIL Open Font License.

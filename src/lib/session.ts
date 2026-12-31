@@ -10,7 +10,7 @@ const endsAt = ref(0);
 const now = ref(0);
 let ticker: ReturnType<typeof setInterval> | undefined;
 
-/** Drei Aufgaben in drei Sprachen: zuerst Ungelöstes, leicht vor schwer. Ist alles gelöst, kommt das Älteste zurück. */
+/** Three exercises in three languages: unsolved first, easy before hard. Once everything is solved, the oldest comes back. */
 export function startSession() {
   const rank = (exercise: Exercise) => `${progress.solved[exercise.id] ?? ''}#${exercise.level}`;
   ids.value = langs
@@ -40,7 +40,7 @@ export const session = computed(() => {
   return { ids: ids.value, over: seconds === 0, clock: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` };
 });
 
-/** In der Runde die nächste der drei, sonst die nächste ungelöste in derselben Sprache. */
+/** During a round the next of the three, otherwise the next unsolved one in the same language. */
 export function nextExercise(current: Exercise): Exercise | undefined {
   if (session.value) {
     const id = ids.value[ids.value.indexOf(current.id) + 1];

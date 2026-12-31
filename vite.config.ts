@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [vue(), tailwindcss()],
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 10000 },
-  // Der Scanner findet Pakete in Workern nicht, ohne Eintrag lädt die Seite beim ersten Lauf neu
+  // The scanner misses packages in workers, without this the page reloads on the first run
   optimizeDeps: { include: ['acorn', 'php-parser', 'typescript', 'ts-blank-space', 'sql.js/dist/sql-wasm.js'] },
 });

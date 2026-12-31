@@ -1,4 +1,4 @@
-/** Sammelt Einfügungen in einen Quelltext. Eingefügt wird nie ein Zeilenumbruch, so bleiben Zeilennummern gültig. */
+/** Collects insertions into source code. Never inserts a line break, so line numbers stay valid. */
 export class Inserts {
   private list: [number, string][] = [];
 
@@ -7,7 +7,7 @@ export class Inserts {
   }
 
   apply(source: string) {
-    // sort ist stabil: Gleiche Position heißt gleiche Reihenfolge wie beim Einfügen
+    // sort is stable: the same position keeps the order of insertion
     const sorted = this.list.sort((a, b) => a[0] - b[0]);
     let result = '';
     let last = 0;

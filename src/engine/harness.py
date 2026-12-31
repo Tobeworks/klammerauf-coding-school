@@ -36,7 +36,7 @@ def _val(x, depth=0):
     elif isinstance(x, (list, tuple)):
         kind, entries, name = "liste", list(enumerate(x)), "" if name == "list" else name
     elif isinstance(x, (set, frozenset)):
-        # Sets haben keine feste Reihenfolge
+        # Sets have no fixed order
         kind, entries = "liste", list(enumerate(sorted(x, key=repr)))
     elif hasattr(x, "__dict__"):
         kind, entries = "objekt", list(vars(x).items())
@@ -74,7 +74,7 @@ def run_request(request_json, max_steps):
             raise _Stop()
         hidden = (types.FunctionType, types.ModuleType, types.BuiltinFunctionType, type)
         seen = [[k, _val(v)] for k, v in variables.items() if not k.startswith(("__", ".")) and not isinstance(v, hidden)]
-        # JavaScript zählt Zeichen außerhalb der BMP doppelt
+        # JavaScript counts characters outside the BMP twice
         length = len(out.getvalue().encode("utf-16-le")) // 2
         steps.append({"line": line, "fn": fn, "vars": seen, "out": length, **extra})
 

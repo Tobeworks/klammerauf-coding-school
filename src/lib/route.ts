@@ -11,7 +11,7 @@ export const exerciseLink = (id: string) => `#/aufgabe/${id}`;
 export const snackLink = (id: string) => `#/${id}`;
 export const playgroundLink = (lang: Lang) => `#/spielwiese/${lang}`;
 
-/** Aktuelle Seite aus der Adresse, Unbekanntes führt zur Startseite. */
+/** Current page from the address, anything unknown leads to the home page. */
 export const route = computed(() => {
   const [, page, ...rest] = hash.value.split('/');
   const exercise = page === 'aufgabe' ? findExercise(rest.join('/')) : undefined;

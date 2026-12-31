@@ -17,7 +17,7 @@ function __val($x, int $depth = 0): array {
     $entries = (array) $x;
     $items = [];
     foreach (array_slice($entries, 0, 40, true) as $key => $value) {
-        // Private Eigenschaften heißen beim Umwandeln "\0Klasse\0name"
+        // When converted, private properties are called "\0Klasse\0name"
         $parts = explode("\0", (string) $key);
         $items[] = [end($parts), __val($value, $depth + 1)];
     }
@@ -38,7 +38,7 @@ function __record(int $line, string $fn, array $vars, ?object $self, array $extr
     $GLOBALS['__result']['steps'][] = ['line' => $line, 'fn' => $fn, 'vars' => $seen, 'out' => __length(ob_get_contents()), ...$extra];
 }
 
-// JavaScript zählt UTF-16-Einheiten: ein Zeichen je Startbyte, zwei bei vier Byte langen
+// JavaScript counts UTF-16 units: one per start byte, two for characters of four bytes
 function __length(string $text): int {
     return preg_match_all('/[\x00-\x7F\xC0-\xFF]/', $text) + preg_match_all('/[\xF0-\xF7]/', $text);
 }
@@ -58,7 +58,7 @@ function __message(Throwable $e): string {
 }
 
 set_error_handler(function (int $level, string $message, string $file, int $line): bool {
-    echo "Warnung: $message (Zeile $line)\n";
+    echo "__T_WARNING: $message (__T_ON_LINE $line)\n";
     return true;
 });
 
@@ -88,7 +88,7 @@ try {
 } catch (__Stop) {
     $GLOBALS['__result']['stopped'] = true;
 } catch (Throwable $__e) {
-    // Fehler in eingebauten Funktionen tragen die Zeile des Aufrufs
+    // Errors in built-in functions carry the line of the call
     $GLOBALS['__result']['error'] = ['message' => __message($__e), 'line' => $__e->getLine()];
 }
 $GLOBALS['__result']['output'] = ob_get_clean();

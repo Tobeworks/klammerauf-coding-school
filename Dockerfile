@@ -5,7 +5,7 @@ COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
-# Python und PHP sind groß, deshalb einmal hier packen statt bei jedem Abruf (gzip_static in nginx.conf)
+# Python and PHP are large, so compress once here instead of on every request (gzip_static in nginx.conf)
 RUN find dist -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.css' -o -name '*.wasm' -o -name '*.json' -o -name '*.svg' \) -exec gzip -9 -k {} +
 
 FROM nginx:alpine

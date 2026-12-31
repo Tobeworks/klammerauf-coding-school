@@ -4,16 +4,16 @@ import type { Exercise } from './exercises';
 const KEY = 'klammer-auf';
 
 interface Progress {
-  /** Aufgabe → Tag, an dem sie zuletzt gelöst wurde */
+  /** Exercise → day it was last solved */
   solved: Record<string, string>;
-  /** Tage, an denen Code gelaufen ist */
+  /** Days on which code was run */
   days: string[];
   drafts: Record<string, string>;
-  /** Bestes Ergebnis je Aufgabe, 1 bis 3 */
+  /** Best result per exercise, 1 to 3 */
   stars: Record<string, number>;
-  /** Gezeigte Tipps im laufenden Versuch. Die Lösung zählt als einer mehr, als es Tipps gibt */
+  /** Hints shown in the current attempt. The solution counts as one more than there are hints */
   help: Record<string, number>;
-  /** Gelesene Wissenssnacks, der neueste zuletzt */
+  /** Snacks already read, the latest last */
   snacks: string[];
 }
 
@@ -32,11 +32,11 @@ watch(progress, () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(progress));
   } catch {
-    // Speicher gesperrt oder voll: üben geht trotzdem
+    // Storage blocked or full: practicing still works
   }
 });
 
-// sv schreibt Datumsangaben als JJJJ-MM-TT, in Ortszeit
+// sv formats dates as YYYY-MM-DD, in local time
 const dayKey = (daysAgo: number) => {
   const date = new Date();
   date.setDate(date.getDate() - daysAgo);
@@ -49,7 +49,7 @@ export function practisedToday() {
 
 export const solutionHelp = (exercise: Exercise) => exercise.tips.length + 1;
 
-/** Drei Sterne ohne Hilfe, zwei mit Tipps, einer mit Lösung. Das beste Ergebnis bleibt stehen. */
+/** Three stars without help, two with hints, one with the solution. The best result is kept. */
 export function markSolved(exercise: Exercise) {
   const help = progress.help[exercise.id] ?? 0;
   const earned = help === 0 ? 3 : help < solutionHelp(exercise) ? 2 : 1;
@@ -58,10 +58,10 @@ export function markSolved(exercise: Exercise) {
   return earned;
 }
 
-/** Vor den Sternen Gelöstes hat keine Wertung und bekommt einen */
+/** Solved before stars existed means no rating, so it gets one */
 export const starsOf = (id: string) => (progress.solved[id] ? (progress.stars[id] ?? 1) : 0);
 
-/** Tage am Stück. Wer heute noch nicht dran war, behält die Serie von gestern. */
+/** Days in a row. If you haven't practiced today, yesterday's streak still counts. */
 export const streak = computed(() => {
   let ago = progress.days.includes(dayKey(0)) ? 0 : 1;
   let count = 0;

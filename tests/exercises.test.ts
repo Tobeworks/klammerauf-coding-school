@@ -10,10 +10,20 @@ import { runSql } from '../src/engine/run-sql';
 import { checkTypes, runTs } from '../src/engine/run-ts';
 import { MAX_STEPS, type Lang, type RawResult, type Request } from '../src/engine/types';
 import { finish, show } from '../src/engine/values';
-import { exercises } from '../src/lib/exercises';
-import { compareOutput, snacks } from '../src/lib/snacks';
+import { exercisesIn } from '../src/lib/exercises';
+import { compareOutput, snacksIn } from '../src/lib/snacks';
 
-// Dieselben Laufzeiten wie im Browser, nur ohne Worker
+const locales = ['de', 'en'] as const;
+const exercises = locales.flatMap((locale) => exercisesIn(locale).map((exercise) => ({ ...exercise, locale })));
+const snacks = locales.flatMap((locale) => snacksIn(locale).map((snack) => ({ ...snack, locale })));
+
+test('both languages have the same exercises and snacks', () => {
+  const shape = (list: { locale: string; id: string; tower?: number; bug?: string }[], locale: string) => list.filter((item) => item.locale === locale).map(({ id, tower, bug }) => [id, tower, !!bug]);
+  expect(shape(exercises, 'en')).toEqual(shape(exercises, 'de'));
+  expect(shape(snacks, 'en')).toEqual(shape(snacks, 'de'));
+});
+
+// The same runtimes as in the browser, just without workers
 const engines = { javascript: runJs, typescript: runTs } as Record<Lang, (request: Request) => Promise<RawResult>>;
 const libs = JSON.parse(readFileSync('public/laufzeit/ts-libs.json', 'utf8'));
 
@@ -44,10 +54,10 @@ const run = async (lang: Lang, request: Partial<Request>) => {
   return finish(await engines[lang](full), full);
 };
 
-describe.each(exercises)('$id', ({ lang, start, solution, tests, types, tips }) => {
+describe.each(exercises)('$locale $id', ({ lang, start, solution, tests, types, tips }) => {
   const typeProblems = (code: string) => (lang === 'typescript' ? checkTypes({ code, tests, types }, libs) : []);
 
-  test('Lösung besteht', async () => {
+  test('solution passes', async () => {
     const result = await run(lang, { code: solution, tests });
     expect(result.error).toBeUndefined();
     expect(result.checks.filter((check) => !check.ok)).toEqual([]);
@@ -55,12 +65,12 @@ describe.each(exercises)('$id', ({ lang, start, solution, tests, types, tips }) 
     expect(tips.length).toBeGreaterThan(0);
   });
 
-  test('Startcode besteht noch nicht', async () => {
+  test('start code does not pass yet', async () => {
     const result = await run(lang, { code: start, tests });
     expect(result.checks.every((check) => check.ok) && !typeProblems(start).length).toBe(false);
   });
 
-  test('Debugger kommt zum selben Ergebnis', async () => {
+  test('debugger gets the same result', async () => {
     for (const { call, expect: want } of tests) {
       const plain = await run(lang, { code: solution, tests: [{ call, expect: want }] });
       const traced = await run(lang, { code: solution, trace: true, call });
@@ -74,14 +84,14 @@ describe.each(exercises)('$id', ({ lang, start, solution, tests, types, tips }) 
   });
 });
 
-test.each(snacks)('$id gibt aus, was die Auflösung behauptet', async ({ lang, code, output }) => {
+test.each(snacks)('$locale $id prints what the answer claims', async ({ lang, code, output }) => {
   const result = await run(lang, { code });
   expect(result.error).toBeUndefined();
   expect(result.output.trim()).toBe(output);
   if (lang === 'typescript') expect(checkTypes({ code, tests: [] }, libs)).toEqual([]);
 });
 
-test.each(snacks)('$id: „Jetzt du“ ist lösbar, aber noch nicht gelöst', async ({ lang, challenge }) => {
+test.each(snacks)('$locale $id: "Your turn" can be solved but is not solved yet', async ({ lang, challenge }) => {
   const solves = async (code: string) => {
     const result = await run(lang, { code });
     return !result.error && compareOutput(result.output, challenge.output).every((line) => line.ok);
@@ -91,7 +101,7 @@ test.each(snacks)('$id: „Jetzt du“ ist lösbar, aber noch nicht gelöst', as
   if (lang === 'typescript') expect(checkTypes({ code: challenge.solution, tests: [] }, libs)).toEqual([]);
 });
 
-test('Ausgabe vergleichen: Zeile für Zeile, mit Hinweis bei fast richtig', () => {
+test('compares output line by line and flags near misses', () => {
   const ok = (got: string, want: string) => compareOutput(got, want).map((line) => line.ok);
   expect(ok('a \nb\n', 'a\nb')).toEqual([true, true]);
   expect(ok('a', 'a\nb')).toEqual([true, false]);
@@ -101,7 +111,7 @@ test('Ausgabe vergleichen: Zeile für Zeile, mit Hinweis bei fast richtig', () =
   expect(compareOutput('', 'a')[0].close).toBe(false);
 });
 
-/** Alles, was der Debugger verfolgen können muss: verschachtelte Funktionen, Schleifen ohne Klammern, Fehler. */
+/** Everything the debugger must be able to follow: nested functions, loops without braces, errors. */
 const loops: Record<Exclude<Lang, 'sql'>, string> = {
   javascript: `let s = 0;
 for (let i = 0; i < 3; i++) s += i;
@@ -142,7 +152,7 @@ echo 'ä🙂 ', $s, "\\n";`,
 };
 
 describe.each(Object.entries(loops) as [Exclude<Lang, 'sql'>, string][])('Debugger: %s', (lang, code) => {
-  test('ändert das Programm nicht', async () => {
+  test('does not change the program', async () => {
     const plain = await run(lang, { code });
     const traced = await run(lang, { code, trace: true });
     expect(plain.error).toBeUndefined();
@@ -153,14 +163,14 @@ describe.each(Object.entries(loops) as [Exclude<Lang, 'sql'>, string][])('Debugg
     expect(traced.steps.at(-1)!.vars.map(([name]) => name.replace('$', ''))).toContain('s');
   });
 
-  test('hält Endlosschleifen an', async () => {
+  test('stops endless loops', async () => {
     const endless = lang === 'python' ? 'n = 0\nwhile True:\n    n += 1' : lang === 'php' ? '<?php $n = 0; while (true) $n++;' : 'let n = 0; while (true) n++;';
     const result = await run(lang, { code: endless, trace: true });
     expect(result.stopped).toBe(true);
     expect(result.steps.length).toBe(MAX_STEPS);
   });
 
-  test('nennt die Zeile eines Fehlers', async () => {
+  test('names the line of an error', async () => {
     const broken = { javascript: '\nlet a = 1;\na.b.c;', typescript: '\nlet a: any = 1;\na.b.c;', python: '\na = 1\na.b', php: '<?php\n$a = 1;\nstrlen([]);' }[lang];
     const syntax = { javascript: '\nlet = = 1', typescript: '\nlet = = 1', python: '\nif x\n  1', php: "<?php\nif (;" }[lang];
     expect((await run(lang, { code: broken })).error?.line).toBe(3);
@@ -170,13 +180,13 @@ describe.each(Object.entries(loops) as [Exclude<Lang, 'sql'>, string][])('Debugg
   });
 });
 
-test('Werte lesen sich wie Code', async () => {
+test('values read like code', async () => {
   const { checks } = await run('javascript', { tests: [{ call: "[1, 'a', { b: null }]", expect: '0' }] });
   expect(show(checks[0].got!)).toBe('[1, "a", {b: null}]');
 });
 
 describe('SQL', () => {
-  test('Debugger zeigt nach jeder Anweisung die Tabellen', async () => {
+  test('debugger shows the tables after every statement', async () => {
     const code = "CREATE TABLE t (n INTEGER, x TEXT);\n-- Kommentar; mit Semikolon\nINSERT INTO t VALUES (1, 'a;b'), (2, NULL);\nSELECT 'ä🙂' AS y;";
     const plain = await run('sql', { code });
     const { steps, output, error } = await run('sql', { code, trace: true });
@@ -187,14 +197,14 @@ describe('SQL', () => {
     expect(show(steps[2].vars[0][1])).toBe("(1, 'a;b'), (2, NULL)");
   });
 
-  test('nennt die Zeile eines Fehlers', async () => {
+  test('names the line of an error', async () => {
     for (const trace of [false, true]) {
       expect((await run('sql', { code: 'SELECT 1;\n\nSELECT x FROM weg;', trace })).error).toEqual({ message: 'SQL: no such table: weg', line: 3 });
       expect((await run('sql', { code: 'SELECT 1;\nSELEKT 2;', trace })).error?.line).toBe(2);
     }
   });
 
-  test('Tests ändern die Daten nicht füreinander, die Reihenfolge zählt', async () => {
+  test('tests cannot see changes made by each other, order matters', async () => {
     const tests = [
       { call: 'DELETE FROM t; SELECT * FROM t', expect: 'SELECT 1 WHERE 0' },
       { call: 'SELECT * FROM t', expect: 'VALUES (1), (2)' },

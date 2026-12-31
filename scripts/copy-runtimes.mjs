@@ -1,4 +1,4 @@
-// Legt Python, PHP und die TypeScript-Typen nach public/laufzeit, damit alles ohne Internet läuft.
+// Copies Python, PHP and the TypeScript types to public/laufzeit so that everything works offline.
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const from = (path) => new URL(`../node_modules/${path}`, import.meta.url);

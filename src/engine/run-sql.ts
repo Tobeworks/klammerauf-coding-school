@@ -1,4 +1,5 @@
 import type { Database, SqlJsStatic, SqlValue } from 'sql.js';
+import { t } from '../lib/i18n';
 import { MAX_STEPS, type Problem, type RawResult, type Request, type Step, type Val } from './types';
 
 const MAX_ROWS = 20;
@@ -7,17 +8,17 @@ const val = (x: SqlValue): Val => {
   if (x === null) return { t: 'leer', v: 'NULL' };
   if (typeof x === 'number') return { t: 'zahl', v: String(x) };
   if (typeof x === 'string') return { t: 'text', v: x };
-  return { t: 'code', v: `BLOB mit ${x.length} Byte` };
+  return { t: 'code', v: t(`BLOB mit ${x.length} Byte`, `BLOB of ${x.length} bytes`) };
 };
 
-/** SELECT als Text, Spalten untereinander */
+/** SELECT as text, columns aligned */
 function print(cols: string[], rows: SqlValue[][]) {
   const lines = [cols, ...rows.map((row) => row.map((x) => (x === null ? 'NULL' : String(x))))];
   const widths = cols.map((_, i) => Math.max(...lines.map((line) => line[i].length)));
   return lines.map((line) => `${line.map((cell, i) => cell.padEnd(widths[i])).join(' | ').trimEnd()}\n`).join('');
 }
 
-/** Führt alle Anweisungen aus, das Ergebnis der letzten Abfrage zählt */
+/** Runs all statements, the result of the last query counts */
 function query(db: Database, sql: string): Val {
   let result: Val = { t: 'tabelle', cols: [], rows: [] };
   for (const statement of db.iterateStatements(sql)) {
@@ -29,14 +30,14 @@ function query(db: Database, sql: string): Val {
   return result;
 }
 
-/** Alle Tabellen und Views mit ihren ersten Zeilen, das sind die „Variablen“ des Debuggers */
+/** All tables and views with their first rows, these are the "variables" of the debugger */
 function tables(db: Database): [string, Val][] {
   const names = db.exec("SELECT name, type FROM sqlite_master WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' ORDER BY rowid")[0]?.values ?? [];
   return names.map(([name, type]) => {
     const quoted = `"${String(name).replaceAll('"', '""')}"`;
     try {
       const value = query(db, `SELECT * FROM ${quoted} LIMIT ${MAX_ROWS}`);
-      // Views nicht zählen, eine rekursive könnte endlos sein
+      // Don't count views, a recursive one could be endless
       const count = type === 'table' ? Number(db.exec(`SELECT COUNT(*) FROM ${quoted}`)[0].values[0][0]) : 0;
       return [String(name), count > MAX_ROWS ? { ...value, mehr: count - MAX_ROWS } : value] as [string, Val];
     } catch (e) {
@@ -84,7 +85,7 @@ export async function runSql(sql: SqlJsStatic, { code, tests, trace, call }: Req
       }
     } else if (!trace) {
       for (const test of tests) {
-        // Ein Test darf Daten ändern, der nächste merkt nichts davon
+        // A test may change data, the next one never notices
         db.run('SAVEPOINT test');
         try {
           checks.push({ got: query(db, test.call), want: query(db, test.expect) });

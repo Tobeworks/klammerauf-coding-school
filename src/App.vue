@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, watch } from 'vue';
+import { t } from './lib/i18n';
 import HomeView from './components/HomeView.vue';
 import WorkshopView from './components/WorkshopView.vue';
 import { languages } from './lib/languages';
@@ -9,14 +10,14 @@ import { endSession } from './lib/session';
 watch(
   route,
   async (to, from) => {
-    // Zurück bei den Türmen ist die 10-Minuten-Runde vorbei
+    // Going back to the towers ends the 10-minute round
     if (!to) endSession();
-    const page = to && (to.exercise?.title ?? to.snack?.title ?? `Spielwiese ${languages[to.lang].name}`);
+    const page = to && (to.exercise?.title ?? to.snack?.title ?? `${t('Spielwiese', 'Playground')} ${languages[to.lang].name}`);
     document.title = page ? `${page} – Klammer auf!` : 'Klammer auf!';
     if (from === undefined && to === undefined) return;
     await nextTick();
     scrollTo(0, 0);
-    // Screenreader sollen den Seitenwechsel mitbekommen
+    // Let screen readers notice the page change
     document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   },
   { immediate: true },

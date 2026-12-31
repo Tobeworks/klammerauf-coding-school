@@ -1,15 +1,15 @@
 import { parse } from 'acorn';
 import { Inserts } from './inserts';
 
-// Baut in JavaScript Aufrufe von __s (Schritt) und __r (Rückgabe) ein.
-// Sichtbare Variablen gehen als Getter mit, weil `let` vor der eigenen Zeile noch nicht lesbar ist.
+// Adds calls of __s (step) and __r (return) to JavaScript.
+// Visible variables are passed as getters because `let` cannot be read before its own line.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Node = any;
 interface Scope {
   names: string[];
   parent?: Scope;
-  /** Eigene Funktion mit eigenem `this` */
+  /** A function with its own `this` */
   cut?: boolean;
 }
 
@@ -30,7 +30,7 @@ const isNode = (value: unknown): value is Node => !!value && typeof (value as No
 const isFunction = (node: Node) => /^(FunctionDeclaration|FunctionExpression|ArrowFunctionExpression)$/.test(node.type);
 const children = (node: Node): Node[] => Object.values(node).flat().filter(isNode);
 
-/** `var` gehört zur ganzen Funktion, egal in welchem Block es steht. */
+/** `var` belongs to the whole function, whatever block it is in. */
 function varNames(node: Node): string[] {
   if (isFunction(node)) return [];
   const own = node.type === 'VariableDeclaration' && node.kind === 'var' ? node.declarations.flatMap((d: Node) => patternNames(d.id)) : [];
@@ -69,7 +69,7 @@ export function instrumentJs(code: string) {
     else wrap(node.body, `__r(${args(node.body, own, name)},(`, '))', own, name);
   }
 
-  /** Ausdrücke: nur Funktionen darin interessieren */
+  /** Expressions: only the functions inside matter */
   function visit(node: Node, scope: Scope, fn: string) {
     if (isFunction(node)) return func(node, scope, node.id?.name ?? '(anonym)');
     if (node.type === 'ClassBody') {
@@ -93,7 +93,7 @@ export function instrumentJs(code: string) {
     return inner;
   }
 
-  /** Rumpf von if, for und Co., auch ohne geschweifte Klammern */
+  /** Body of if, for and friends, even without curly braces */
   function body(node: Node, scope: Scope, fn: string, first = '') {
     if (node.type === 'BlockStatement') {
       inserts.add(node.start + 1, first);

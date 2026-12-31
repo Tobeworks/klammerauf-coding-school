@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Val } from '../src/engine/types';
 import { explainDifference } from '../src/lib/explain';
+import { setLocale } from '../src/lib/i18n';
 
 const text = (v: string): Val => ({ t: 'text', v });
 const zahl = (v: number | string): Val => ({ t: 'zahl', v: String(v) });
@@ -26,4 +27,11 @@ test.each<[Val, Val, string | undefined]>([
   [map([['a', zahl(1)]]), map([]), 'Der Schlüssel a fehlt.'],
   [map([]), map([['b', zahl(1)]]), 'Der Schlüssel b ist zu viel.'],
   [map([['a', zahl(1)]]), map([['a', zahl(4)]]), 'Bei a steht der falsche Wert.'],
-])('Unterschied %#', (want, got, hint) => expect(explainDifference(want, got)).toBe(hint));
+])('difference %#', (want, got, hint) => expect(explainDifference(want, got)).toBe(hint));
+
+test('explains in English too', () => {
+  setLocale('en');
+  expect(explainDifference(liste(zahl(1), zahl(2)), liste(zahl(2), zahl(1)))).toBe('Everything is there, only the order is wrong.');
+  expect(explainDifference(tabelle([zahl(1)]), tabelle())).toBe('The number of rows is off: expected 1, got 0.');
+  setLocale('de');
+});
