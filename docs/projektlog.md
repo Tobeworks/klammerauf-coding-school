@@ -75,3 +75,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Wer das Repo findet, soll die Schule sofort ausprobieren können
 - **Wo:** `README.md`
 - **Ergebnis:** fertig
+
+### 2026-12-31 09:54 · Sonstiges
+
+- **Was:** GitHub-Repo mit Beschreibung, Link zur Live-Seite und Schlagwörtern versehen
+- **Warum:** Das Repo soll auf GitHub gefunden und sofort verstanden werden
+- **Wo:** https://github.com/Tobeworks/klammerauf-coding-school
+- **Ergebnis:** fertig
