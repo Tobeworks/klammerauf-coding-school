@@ -61,3 +61,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Beim ersten Ausprobieren war unklar, wo die Lösung hingehört und woher die Sterne kommen
 - **Wo:** `src/components/WorkshopView.vue`
 - **Ergebnis:** lokal geändert, noch nicht online
+
+### 2026-12-31 09:26 · Cluster
+
+- **Was:** Die Schule ist online. App auf dem Cluster angelegt, mit HTTPS und automatischer Aktualisierung nach jedem Push auf `main`.
+- **Warum:** Die Schule soll öffentlich erreichbar sein
+- **Wo:** https://klammerauf.deploy.tobeworks.de
+- **Ergebnis:** live in Chrome geprüft, alle vier Sprachen, Debugger und Sterne funktionieren
