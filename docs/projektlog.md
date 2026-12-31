@@ -54,3 +54,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Die Schule soll unter klammerauf.deploy.tobeworks.de erreichbar sein
 - **Wo:** `Dockerfile`, `nginx.conf`, `security-headers.conf`, `.github/workflows/docker-build.yml`, dazu die Cluster-Dateien im Netcup-Repo
 - **Ergebnis:** Build und Image lokal in Chrome geprüft, alle vier Sprachen und der Debugger laufen. Noch nicht online
+
+### 2026-12-31 09:21 · Website
+
+- **Was:** In jeder Aufgabe steht jetzt, wie es geht: Lösung in den Editor schreiben, „Los!“ drücken, bei lauter grünen Tests gibt es Sterne. Läuft noch der unveränderte Startcode, sagt die Figur das.
+- **Warum:** Beim ersten Ausprobieren war unklar, wo die Lösung hingehört und woher die Sterne kommen
+- **Wo:** `src/components/WorkshopView.vue`
+- **Ergebnis:** lokal geändert, noch nicht online

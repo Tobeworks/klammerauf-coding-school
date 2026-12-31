@@ -120,13 +120,14 @@ const hero = computed((): { mood: Mood; text: string } => {
   if (result.value?.error) return { mood: 'oh', text: 'Ups, da ist etwas gestolpert. Die Meldung zeigt dir, wo.' };
   if (result.value?.types?.length && result.value.checks.every((check) => check.ok)) return { mood: 'think', text: 'Es läuft! Nur die Typen passen noch nicht.' };
   if (result.value && exercise) {
+    if (code.value === start) return { mood: 'calm', text: 'Das war noch der Startcode. Schreib deine Lösung in den Editor und drück dann nochmal „Los!“.' };
     const good = result.value.checks.filter((check) => check.ok).length;
     return { mood: 'think', text: good ? `${good} von ${result.value.checks.length} stimmen schon. Schau dir den Rest im Debugger an.` : 'Noch nicht ganz. Lass uns zusammen in den Debugger schauen.' };
   }
   if (snack) return answered.value ? { mood: 'happy', text: 'Und, richtig geraten?' } : { mood: 'calm', text: 'Was kommt wohl heraus? Rate erst, dann drück „Los!“.' };
   if (result.value) return { mood: 'happy', text: 'Läuft! Probier ruhig noch mehr aus.' };
   if (!exercise) return { mood: 'happy', text: 'Hier gibt es keine Aufgabe und kein Falsch. Tob dich aus!' };
-  return { mood: 'calm', text: exercise.bug ? 'Hier drin sitzt ein Käfer. Findest du ihn?' : 'Lies dir die Aufgabe durch und leg los. Ich bleib hier.' };
+  return { mood: 'calm', text: exercise.bug ? 'Hier drin sitzt ein Käfer. Findest du ihn? Verbessere den Code direkt im Editor.' : 'Lies dir die Aufgabe durch und schreib deine Lösung in den Editor.' };
 });
 const bugIsHappy = computed(() => !!result.value && !solved.value && !debugging.value && !!exercise);
 
@@ -190,6 +191,11 @@ onBeforeUnmount(() => {
             :class="['flex-1', bugIsHappy && 'pb-24']"
             @debug="debug"
           />
+          <ol v-else-if="exercise && !busy" class="m-auto max-w-md list-decimal space-y-2 p-6 pl-12 text-lg marker:font-bold">
+            <li>{{ exercise.bug ? 'Finde den Fehler und verbessere den Code oben im Editor.' : 'Schreib deine Lösung oben in den Editor.' }}</li>
+            <li>Drück „Los!“. Dann prüfen {{ exercise.tests.length }} Tests deinen Code.</li>
+            <li>Sind alle grün, bekommst du deine Sterne. Bei Rot hilft „Debuggen“.</li>
+          </ol>
           <p v-else class="m-auto max-w-md p-6 text-center text-lg">
             <template v-if="busy">Läuft …</template>
             <template v-else>Drück „Los!“, dann steht hier, was dein Code macht. Mit „Debuggen“ schaust du ihm Zeile für Zeile dabei zu.</template>
