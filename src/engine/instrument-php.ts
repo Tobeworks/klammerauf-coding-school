@@ -1,3 +1,4 @@
+import './process-shim'; // muss vor php-parser stehen
 import PhpParser from 'php-parser';
 import { Inserts } from './inserts';
 

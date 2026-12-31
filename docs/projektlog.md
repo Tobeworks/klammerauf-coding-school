@@ -40,3 +40,10 @@ Umfang: Website, Inhalte, Cluster und Server, Backend und Daten, DNS und Mail, A
 - **Warum:** Das Repo soll öffentlich werden, andere sollen den Code nutzen dürfen
 - **Wo:** `LICENSE`, `README.md`, `package.json`
 - **Ergebnis:** fertig
+
+### 2026-12-31 09:15 · Website
+
+- **Was:** PHP startete im Browser nicht. Der PHP-Parser braucht beim Laden einen Wert, den es nur in Node gibt, der wird jetzt mitgegeben.
+- **Warum:** Fehler, gemeldet beim ersten Ausprobieren
+- **Wo:** `src/engine/process-shim.ts`, `src/engine/instrument-php.ts`, `tests/browser.test.ts`
+- **Ergebnis:** behoben, kompletter PHP-Ablauf in einer nachgebauten Worker-Umgebung geprüft
